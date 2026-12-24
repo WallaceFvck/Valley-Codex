@@ -1,0 +1,29 @@
+<!doctype html><html lang="{{lang}}"><meta charset="utf-8"><base href="{{origin}}">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#632e1a;background:linear-gradient(#79cbef 0%,#fff2b8 68%);min-height:100vh;display:grid;place-items:center;font:17px 'Segoe UI'}
+body:before{content:'';position:fixed;inset:auto 0 0;height:28%;background:#85b748;clip-path:polygon(0 22%,14% 0,35% 33%,70% 18%,85% 0,100% 17%,100% 100%,0 100%);z-index:-1}
+main{width:min(88%,880px);margin:26px auto;text-align:center;background:#ffdf98;border:4px solid #72351c;box-shadow:inset 0 0 0 5px #efa04c,inset 0 0 0 8px #ffefb4,0 7px #984621,0 12px #532a1933;padding:clamp(18px,4vh,40px)}
+small{font:bold 13px monospace;letter-spacing:3px;color:#864419}h1{font:bold clamp(28px,5vw,52px) Georgia;margin:8px 0;text-shadow:0 3px #fff4c1}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 14px}
+a{overflow-wrap:anywhere;color:inherit;font-weight:700;text-decoration:none;background:#fff1c2;border:3px solid #a65525;box-shadow:0 4px #c97730;padding:2vh 0}
+a:hover,a:focus{background:#fffbd9;transform:translateY(-3px);border-color:#528137}
+svg{display:block;margin:auto auto 6px;width:clamp(32px,8vh,66px);height:auto;shape-rendering:crispEdges}
+section{margin:20px auto 0;border-top:2px solid #c27636;padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+section h2{font-size:24px;margin:0;width:100%}
+section a{padding:5px 11px;font-size:21px;overflow-wrap:anywhere}
+@media(max-width:670px){main{padding:14px;width:94%}nav{gap:9px}nav a{font-size:20px}svg{max-width:44px}}
+@media(max-width:470px){nav{grid-template-columns:repeat(2,1fr)}}
+</style><main><small>✦ STARDEW VALLEY ✦</small><h1>{{0}}</h1>{{4}}
+<nav></nav><!--shelf--></main>
+<script>
+const palette=['','#562e23','#579638','#a4d446','#ed8830','#ffe679','#4da1bd','#a6e6e6','#bf5140','#ffb491','#9e6c52'];
+for(let [name,path,rows] of [
+['{{12}}','{{12}}','000110000/001231110/000121320/001141100/014545410/145445441/144444441/014444410/001111100'],
+['{{13}}','{{13}}','000000000/000011000/001166110/116777761/167717661/116666610/001166100/000011000/000000000'],
+['{{14}}','{{14}}','000000000/011101110/185818881/185888881/188888881/018888810/001888100/000181000/000010000'],
+['{{15}}','{{15}}','000010000/000171000/001757100/017577610/177776661/016776610/001666100/000161000/000010000'],
+['{{16}}','{{16}}','000100100/001001000/000100100/011111110/155445551/177777771/016666610/001111100/000000000'],
+['{{17}}','{{17}}','000011100/000188810/000155100/011551140/155555510/155955510/015555100/001111000/000404000']]){
+let pixels='';[...rows.replaceAll('/','')].forEach((c,i)=>{if(c!='0')pixels+='<rect width="1" height="1" x="'+i%9+'" y="'+Math.floor(i/9)+'" fill="'+palette[parseInt(c,16)]+'"/>'});
+document.querySelector('nav').innerHTML+='<a href="'+path+'"><svg viewBox="0 0 9 9">'+pixels+'</svg>'+name+'</a>'}
+</script></html>

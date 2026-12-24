@@ -1,0 +1,10 @@
+{
+  "Name": "Valley Codex",
+  "Author": "WallaceFvck",
+  "Version": "1.0.0",
+  "Description": "Browse the wiki in your game language with F6. Ask the Owl with F8 or look up a target with Shift + F8.",
+  "UniqueID": "WallaceFvck.ValleyCodex",
+  "EntryDll": "ValleyCodex.dll",
+  "MinimumApiVersion": "4.1.0",
+  "Dependencies": [{"UniqueID":"spacechase0.GenericModConfigMenu","IsRequired":false}]
+}

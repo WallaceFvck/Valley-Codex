@@ -1,0 +1,13 @@
+Valley Codex 1.0.0
+Windows x64 | Stardew Valley 1.6 | SMAPI 4.1.0+ | Edge WebView2 Runtime
+
+Extract ValleyCodex into the game Mods folder. Keep Panel and its files together.
+Launch through SMAPI, load your farm and press F6. Internet access is required.
+
+F8 asks Google AI Mode about the target under your cursor. The question includes
+its name, category and detected source mod. Shift + F8 searches the wiki instead.
+The wiki receives search terms and page requests. No saves or screenshots are sent.
+Ctrl + L searches, Ctrl + D toggles a favorite and Esc returns to the game.
+The game language selects the wiki edition. Unsupported languages use English.
+
+Help and updates at https://github.com/WallaceFvck/Valley-Codex

@@ -1,0 +1,69 @@
+html,body,#globalWrapper,.mw-page-container{background:#f6c078!important;color:#542d1b!important}
+#mw-panel,#mw-head,#mw-page-base,#mw-head-base,#left-navigation,#right-navigation,#footer,.mw-editsection,.vector-header-container,.vector-column-start,.vector-column-end{display:none!important}
+#content,body #content.mw-body{margin:12px!important;padding:clamp(14px,3vw,36px)!important;background:#ffedbd!important;border:4px solid #883f20!important;box-shadow:inset 0 0 0 4px #ffcb78,0 5px #bd682c;color:#532e20!important;font:17px/1.55 'Segoe UI',sans-serif!important;overflow:auto}
+#content .mw-parser-output,#bodyContent{font-size:inherit!important;color:inherit!important}
+#content h1,#content h2,#content h3{font-family:Georgia,serif!important;font-weight:bold!important;color:#763719!important;border-color:#c27835!important;text-shadow:0 2px #fff6dc}
+#content a{color:#236344!important;font-weight:600}
+#content a:visited{color:#78477e!important}
+#content a:hover{color:#b24119!important;text-decoration:underline}
+#content .wikitable,#content .infobox,#content #toc,#content #infobox{background:#fff6d7!important;color:#542d1b!important;border:2px solid #b56a35!important}
+#content .wikitable th,#content .infobox th{background:#ffd586!important;color:#532e20!important}
+#content .wikitable td,#content .wikitable th{border-color:#cc9057!important;padding:6px 10px}
+#content img{image-rendering:pixelated}
+::-webkit-scrollbar{width:15px;background:#fac16b}
+::-webkit-scrollbar-thumb{background:#b25f32;border:2px solid #743719}
+body.skin-vector,body.skin-vector-2022,body{margin:0!important;padding:0!important;min-width:0!important}
+.mw-page-container,.mw-page-container-inner,.vector-body,.mw-body-content,.mw-content-container,.mw-body-header,.vector-page-titlebar,.vector-column-end,.mw-workspace-container,.mw-body,#bodyContent,#content .mw-parser-output{display:block!important;background:transparent!important;border:0!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;min-width:0!important}
+.vector-column-end,.vector-page-toolbar,.vector-sticky-header,.vector-sitenotice-container,.vector-page-titlebar .mw-portlet,.vector-pinnable-element,.mw-footer-container,#siteSub,.mw-indicators,.mw-search-profile-tabs,.search-types,.mw-search-form-wrapper,#searchform,.vector-header,.vector-column-start{display:none!important}
+html body #content.mw-body,html body #content{margin:8px 8px 8px 202px!important;background:#ffedbf!important;padding:20px 25px!important;min-height:calc(100vh - 16px);box-sizing:border-box;font:19px/1.24 'Segoe UI',sans-serif!important;box-shadow:inset 0 0 0 4px #ffd181,inset 0 0 0 6px #ffe4a8!important}
+html body.compact #content.mw-body,html body.compact #content{margin-left:48px!important}
+#content :is(p,li,div,span,td,th,a,ul,small),html body #content :is(h1,h2,h3){font-family:'Segoe UI',sans-serif!important;line-height:1.24!important}
+#content :is(p,li,.searchresult,.mw-search-result-heading,.mw-parser-output,#bodyContent,.vector-body){font-size:24px!important}
+html body #content h1{font-size:38px!important}
+html body #content h2{font-size:31px!important}
+#content .mw-search-results{margin:0!important;width:auto!important;max-width:none!important}
+#content .mw-search-results li{list-style:none;padding:10px 16px!important;background:#fff6d9;border:2px solid #d4954a;box-shadow:0 3px #e3aa5c;margin:12px 0}
+#content .mw-search-result-heading a{font-size:29px!important}
+#content .mw-search-result-data{display:none}
+#codex,#codex-toggle{box-sizing:border-box;position:fixed;left:8px;width:186px;background:#ffe1a0;color:#632c19;border:3px solid #8d431d;font:18px/1.1 Segoe UI;z-index:1020}
+#codex-toggle{top:8px;height:42px;background:#ffcd70;cursor:pointer;box-shadow:inset 0 -4px #e89344}
+#codex{top:55px;bottom:8px;overflow:auto;padding:7px}
+#codex a,#codex strong{display:block;padding:4px 8px;color:#63321d;overflow-wrap:anywhere;text-decoration:none}
+#codex strong{background:#985028;color:#fff1bf;margin:4px 0}
+#codex a:hover,#codex-toggle:hover{background:#fff4c5;color:#225b39}
+.compact #codex{display:none}
+.compact #codex-toggle{width:36px}
+#content .mw-search-results-container,#content .mw-search-results-wrapper,#content .searchresults,#content .mw-search-results,#content .mw-search-results li{width:100%!important;max-width:none!important;box-sizing:border-box;float:none!important}
+#content .mw-search-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;padding:0!important;margin-top:14px!important}
+#content .mw-search-results li{margin:0!important}
+#content .searchresult{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+html body #content #infoboxtable{
+  width:min(100%,390px)!important;max-width:100%!important;box-sizing:border-box;
+  border:3px solid #93491f!important;background:#fff4d1!important;
+  color:#552711!important;font-size:20px!important;overflow-wrap:anywhere
+}
+html body #content #infoboxtable :is(td,th,a,span,div){white-space:normal!important;font-size:20px!important}
+html body #content #infoboxtable table{max-width:100%!important;margin-inline:0!important}
+html body #content #infoboxtable #infoboxheader{background:#8b411e!important;color:#fff2bd!important;font-size:26px!important}
+html body #content #infoboxtable :is(#infoboxsection,#infoboxdetail,#infoboxlabel,th){
+  background:#ffce7b!important;color:#53230c!important;padding:3px 6px!important
+}
+html body #content #infoboxtable :is(#infoboxsection,#infoboxdetail,#infoboxlabel,th) :is(a,span){color:#512806!important}
+@media(max-width:790px){
+ html body #content #infoboxtable{float:none!important;margin:0 auto 16px!important}
+ html body #content.mw-body,html body #content{padding:13px!important}
+ #content :is(p,li,.searchresult,.mw-search-result-heading,.mw-parser-output,#bodyContent,.vector-body){font-size:21px!important}
+ html body #content h1{font-size:31px!important}
+}
+html body #content #infoboxborder{
+  box-sizing:border-box;float:right!important;margin:0 0 14px 16px!important;
+  width:min(100%,406px)!important;max-width:100%!important
+}
+html body #content #infoboxtable{width:100%!important}
+html body #content #infoboxtable #infoboxdetail{background:#fff4d1!important}
+html body #content #infoboxtable #infoboxsection{background:#f6bd62!important}
+@media(max-width:790px){
+ html body #content #infoboxborder{float:none!important;margin:0 auto 16px!important}
+ html body #content #infoboxtable{margin:0!important}
+}
