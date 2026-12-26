@@ -1,4 +1,4 @@
-Valley Codex 1.0.0
+Valley Codex 1.0.1
 Windows x64 | Stardew Valley 1.6 | SMAPI 4.1.0+ | Edge WebView2 Runtime
 
 Extract ValleyCodex into the game Mods folder. Keep Panel and its files together.

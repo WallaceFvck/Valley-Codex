@@ -4,7 +4,7 @@
 
 **Explore the Stardew Valley Wiki in your game language, right from your farm.**
 
-[![Download Valley Codex](https://img.shields.io/badge/Download-v1.0.0-126559?style=for-the-badge)](https://github.com/WallaceFvck/Valley-Codex/releases/download/v1.0.0/ValleyCodex-1.0.0.zip)
+[![Download Valley Codex](https://img.shields.io/badge/Download-v1.0.1-126559?style=for-the-badge)](https://github.com/WallaceFvck/Valley-Codex/releases/download/v1.0.1/ValleyCodex-1.0.1.zip)
 ![Windows x64](https://img.shields.io/badge/Windows-x64-29385B?style=for-the-badge)
 ![SMAPI](https://img.shields.io/badge/SMAPI-4.1.0+-884821?style=for-the-badge)
 
@@ -24,7 +24,7 @@ Hover over the seeds in your chest and press **Shift + F8** to check growing tim
 
 You’ll need **Stardew Valley 1.6** on Windows x64, [SMAPI 4.1.0 or later](https://smapi.io/), the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and internet access.
 
-1. [Download ValleyCodex-1.0.0.zip](https://github.com/WallaceFvck/Valley-Codex/releases/download/v1.0.0/ValleyCodex-1.0.0.zip).
+1. [Download ValleyCodex-1.0.1.zip](https://github.com/WallaceFvck/Valley-Codex/releases/download/v1.0.1/ValleyCodex-1.0.1.zip).
 2. Extract the entire **ValleyCodex** folder into **Mods**. Check for `Mods/ValleyCodex/manifest.json` and keep the **Panel** folder alongside it.
 3. Launch through SMAPI, load your farm and press **F6**.
 
