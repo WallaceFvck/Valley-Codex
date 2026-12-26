@@ -36,6 +36,7 @@ partial class PanelWiki
             Check("unknown term",guide.Fix("Coisa de Mod")=="Coisa de Mod");
             Check("article filter",Guide.Article("https://example.org/Pesca")==null && Guide.Article(origin+"Pesca?q=x")==null);
             if(File.Exists("test-links.flag")){
+                Check("bundled font",Font.Name=="Jersey 10");
                 var browser=web.CoreWebView2;
                 for(int i=0;i<250 && (ai.CoreWebView2==null || await ai.CoreWebView2.ExecuteScriptAsync("!!window.codexAsk && document.readyState==='complete' && !!document.body")!="true");i++)await Task.Delay(100);
                 await Task.Delay(2000);

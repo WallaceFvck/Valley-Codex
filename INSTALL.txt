@@ -1,4 +1,4 @@
-Valley Codex 1.0.1
+Valley Codex 1.0.2
 Windows x64 | Stardew Valley 1.6 | SMAPI 4.1.0+ | Edge WebView2 Runtime
 
 Extract ValleyCodex into the game Mods folder. Keep Panel and its files together.
@@ -11,3 +11,5 @@ Ctrl + L searches, Ctrl + D toggles a favorite and Esc returns to the game.
 The game language selects the wiki edition. Unsupported languages use English.
 
 Help and updates at https://github.com/WallaceFvck/Valley-Codex
+
+Jersey 10 is included under Panel/Jersey10-OFL.txt. Optional local font: %LOCALAPPDATA%\ValleyCodex\ValeLocal.ttf.

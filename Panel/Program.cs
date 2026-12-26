@@ -123,15 +123,22 @@ partial class PanelWiki : Form {
         Padding=new Padding(6);
         Font=new Font("Segoe UI",10,FontStyle.Bold);
         string faceCss="";
-        var file=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AlmanaqueDoVale","ValeLocal.ttf");
-        if(File.Exists(file))try{
-            faceCss="@font-face{font-family:ValeLocal;src:url(data:font/ttf;base64,"+Convert.ToBase64String(File.ReadAllBytes(file))+") format('truetype');font-display:block}";
-            if(AddFontResourceEx(file,16,IntPtr.Zero)>0){
+        var bundled=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Jersey10-Regular.ttf");
+        foreach(var file in new[]{Path.Combine(folder,"ValeLocal.ttf"),bundled}){
+            if(!File.Exists(file))continue;
+            try{
                 fonts.AddFontFile(file);
-                Font=new Font(fonts.Families[0],16,FontStyle.Regular,GraphicsUnit.Pixel);
-                query.Font=new Font(fonts.Families[0],19,FontStyle.Regular,GraphicsUnit.Pixel);
+                var data=Convert.ToBase64String(File.ReadAllBytes(file));
+                faceCss="@font-face{font-family:ValeLocal;src:url(data:font/ttf;base64,"+data+") format('truetype');font-display:block}";
+                if(AddFontResourceEx(file,16,IntPtr.Zero)>0){
+                    Font=new Font(fonts.Families[0],file==bundled?20:16,FontStyle.Regular,GraphicsUnit.Pixel);
+                    query.Font=new Font(fonts.Families[0],file==bundled?22:19,FontStyle.Regular,GraphicsUnit.Pixel);
+                }
+                break;
+            }catch(Exception e) when(e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is ExternalException){
+                Debug.WriteLine(e.Message);
             }
-        }catch(Exception e){Debug.WriteLine(e.Message);}
+        }
         var bar=new TableLayoutPanel{Dock=DockStyle.Top,Height=49,ColumnCount=9,RowCount=1,BackColor=Color.FromArgb(177,85,36),Padding=new Padding(4)};
         foreach(int w in new[]{44,44,100,0,98,66,44,360,44}) bar.ColumnStyles.Add(new ColumnStyle(w==0?SizeType.Percent:SizeType.Absolute,w==0?100:w));
         Button Button(string text,Action click){
