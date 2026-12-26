@@ -1,8 +1,8 @@
 html,body,#globalWrapper,.mw-page-container{background:#f6c078!important;color:#542d1b!important}
 #mw-panel,#mw-head,#mw-page-base,#mw-head-base,#left-navigation,#right-navigation,#footer,.mw-editsection,.vector-header-container,.vector-column-start,.vector-column-end{display:none!important}
-#content,body #content.mw-body{margin:12px!important;padding:clamp(14px,3vw,36px)!important;background:#ffedbd!important;border:4px solid #883f20!important;box-shadow:inset 0 0 0 4px #ffcb78,0 5px #bd682c;color:#532e20!important;font:17px/1.55 'Segoe UI',sans-serif!important;overflow:auto}
+#content,body #content.mw-body{margin:12px!important;padding:clamp(14px,3vw,36px)!important;background:#ffedbd!important;border:4px solid #883f20!important;box-shadow:inset 0 0 0 4px #ffcb78,0 5px #bd682c;color:#532e20!important;font:17px/1.55 ValeLocal,'Segoe UI',sans-serif!important;overflow:auto}
 #content .mw-parser-output,#bodyContent{font-size:inherit!important;color:inherit!important}
-#content h1,#content h2,#content h3{font-family:Georgia,serif!important;font-weight:bold!important;color:#763719!important;border-color:#c27835!important;text-shadow:0 2px #fff6dc}
+#content h1,#content h2,#content h3{font-family:ValeLocal,Georgia,serif!important;font-weight:bold!important;color:#763719!important;border-color:#c27835!important;text-shadow:0 2px #fff6dc}
 #content a{color:#236344!important;font-weight:600}
 #content a:visited{color:#78477e!important}
 #content a:hover{color:#b24119!important;text-decoration:underline}
@@ -15,9 +15,9 @@ html,body,#globalWrapper,.mw-page-container{background:#f6c078!important;color:#
 body.skin-vector,body.skin-vector-2022,body{margin:0!important;padding:0!important;min-width:0!important}
 .mw-page-container,.mw-page-container-inner,.vector-body,.mw-body-content,.mw-content-container,.mw-body-header,.vector-page-titlebar,.vector-column-end,.mw-workspace-container,.mw-body,#bodyContent,#content .mw-parser-output{display:block!important;background:transparent!important;border:0!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;min-width:0!important}
 .vector-column-end,.vector-page-toolbar,.vector-sticky-header,.vector-sitenotice-container,.vector-page-titlebar .mw-portlet,.vector-pinnable-element,.mw-footer-container,#siteSub,.mw-indicators,.mw-search-profile-tabs,.search-types,.mw-search-form-wrapper,#searchform,.vector-header,.vector-column-start{display:none!important}
-html body #content.mw-body,html body #content{margin:8px 8px 8px 202px!important;background:#ffedbf!important;padding:20px 25px!important;min-height:calc(100vh - 16px);box-sizing:border-box;font:19px/1.24 'Segoe UI',sans-serif!important;box-shadow:inset 0 0 0 4px #ffd181,inset 0 0 0 6px #ffe4a8!important}
+html body #content.mw-body,html body #content{margin:8px 8px 8px 202px!important;background:#ffedbf!important;padding:20px 25px!important;min-height:calc(100vh - 16px);box-sizing:border-box;font:19px/1.24 ValeLocal,'Segoe UI',sans-serif!important;box-shadow:inset 0 0 0 4px #ffd181,inset 0 0 0 6px #ffe4a8!important}
 html body.compact #content.mw-body,html body.compact #content{margin-left:48px!important}
-#content :is(p,li,div,span,td,th,a,ul,small),html body #content :is(h1,h2,h3){font-family:'Segoe UI',sans-serif!important;line-height:1.24!important}
+#content :is(p,li,div,span,td,th,a,ul,small),html body #content :is(h1,h2,h3){font-family:ValeLocal,'Segoe UI',sans-serif!important;line-height:1.24!important}
 #content :is(p,li,.searchresult,.mw-search-result-heading,.mw-parser-output,#bodyContent,.vector-body){font-size:24px!important}
 html body #content h1{font-size:38px!important}
 html body #content h2{font-size:31px!important}
@@ -25,7 +25,7 @@ html body #content h2{font-size:31px!important}
 #content .mw-search-results li{list-style:none;padding:10px 16px!important;background:#fff6d9;border:2px solid #d4954a;box-shadow:0 3px #e3aa5c;margin:12px 0}
 #content .mw-search-result-heading a{font-size:29px!important}
 #content .mw-search-result-data{display:none}
-#codex,#codex-toggle{box-sizing:border-box;position:fixed;left:8px;width:186px;background:#ffe1a0;color:#632c19;border:3px solid #8d431d;font:18px/1.1 Segoe UI;z-index:1020}
+#codex,#codex-toggle{box-sizing:border-box;position:fixed;left:8px;width:186px;background:#ffe1a0;color:#632c19;border:3px solid #8d431d;font:18px/1.1 ValeLocal,Segoe UI;z-index:1020}
 #codex-toggle{top:8px;height:42px;background:#ffcd70;cursor:pointer;box-shadow:inset 0 -4px #e89344}
 #codex{top:55px;bottom:8px;overflow:auto;padding:7px}
 #codex a,#codex strong{display:block;padding:4px 8px;color:#63321d;overflow-wrap:anywhere;text-decoration:none}
@@ -67,3 +67,5 @@ html body #content #infoboxtable #infoboxsection{background:#f6bd62!important}
  html body #content #infoboxborder{float:none!important;margin:0 auto 16px!important}
  html body #content #infoboxtable{margin:0!important}
 }
+
+:root{--codex-themed:1!important}

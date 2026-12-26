@@ -35,6 +35,35 @@ partial class PanelWiki
                 guide.Fix("caverna caveira")=="Caverna da Caveira" && guide.Fix("ancient fruit")=="Fruta Antiga");
             Check("unknown term",guide.Fix("Coisa de Mod")=="Coisa de Mod");
             Check("article filter",Guide.Article("https://example.org/Pesca")==null && Guide.Article(origin+"Pesca?q=x")==null);
+            if(File.Exists("test-links.flag")){
+                var browser=web.CoreWebView2;
+                for(int i=0;i<250 && (ai.CoreWebView2==null || await ai.CoreWebView2.ExecuteScriptAsync("!!window.codexAsk && document.readyState==='complete' && !!document.body")!="true");i++)await Task.Delay(100);
+                await Task.Delay(2000);
+                await ai.CoreWebView2.ExecuteScriptAsync(@"(()=>{
+                    const box=document.createElement('div');
+                    box.innerHTML='<div role=button><svg></svg><span>Atualizações</span></div><p>Atualizações</p><button>Buscar</button>';
+                    document.body.append(box);
+                    window.codexBox=box;
+                })()");
+                Check("updates button only",await ai.CoreWebView2.ExecuteScriptAsync(@"(()=>{
+                    const box=window.codexBox;
+                    const ok=[...box.children].map(x=>getComputedStyle(x).display==='none').join()==='true,false,false';
+                    box.remove();
+                    return ok;
+                })()")=="true");
+                foreach(var name in new[]{"Cama","Mobília","Casa da Fazenda"}){
+                    var watch=System.Diagnostics.Stopwatch.StartNew();
+                    await ai.CoreWebView2.ExecuteScriptAsync("(()=>{const a=document.createElement('a');a.href='"+origin+"mediawiki/index.php?search='+encodeURIComponent('"+name+"')+'&go=Go';const nav=document.createElement('nav');nav.className='codex-sources';nav.append(a);document.body.append(nav);a.click();nav.remove()})()");
+                    for(int i=0;i<100;i++){
+                        await Task.Delay(100);
+                        if(await browser.ExecuteScriptAsync("decodeURIComponent(location.pathname).replaceAll('_',' ')==='/"+name+"' && !!document.querySelector('#codex') && getComputedStyle(document.documentElement).opacity==='1'")=="true")break;
+                    }
+                    Check(name+" "+watch.ElapsedMilliseconds+"ms "+browser.Source,await browser.ExecuteScriptAsync("!!document.querySelector('#codex') && [...document.fonts].some(f=>f.family==='ValeLocal' && f.status==='loaded') && getComputedStyle(document.querySelector('#content')).fontFamily.includes('ValeLocal') && decodeURIComponent(location.pathname).replaceAll('_',' ')==='/"+name+"'")=="true");
+                    using(var img=File.Create("links.png"))await browser.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,img);
+                }
+                File.AppendAllText(log,"Done");
+                return;
+            }
             for(int i=0;i<60;i++){
                 if(ai.CoreWebView2!=null && await ai.CoreWebView2.ExecuteScriptAsync("!!window.codexAsk && !![...document.querySelectorAll('textarea')].find(t=>t.offsetWidth)")=="true")break;
                 await Task.Delay(150);
@@ -69,7 +98,7 @@ partial class PanelWiki
             })()")=="true");
             await google.ExecuteScriptAsync("window.codexTest=123");
             Hide();Show();
-            await google.ExecuteScriptAsync("(()=>{let a=document.createElement('a');a.href='https://www.google.com/url?q=https%3A%2F%2Fpt.stardewvalleywiki.com%2FPesca';a.target='_blank';document.body.append(a);a.click();a.remove()})()");
+            await google.ExecuteScriptAsync("(()=>{let a=document.createElement('a');a.href='https://www.google.com/url?q=https%3A%2F%2Fpt.stardewvalleywiki.com%2FPesca';a.target='_blank';const nav=document.createElement('nav');nav.className='codex-sources';nav.append(a);document.body.append(nav);a.click();nav.remove()})()");
             for(int i=0;i<100 && article!=origin+"Pesca";i++)await Task.Delay(120);
             Check("internal link "+web.Source,article==origin+"Pesca");
             Check("session",await google.ExecuteScriptAsync("window.codexTest===123 && !!document.querySelector('textarea')")=="true");

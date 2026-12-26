@@ -4,7 +4,7 @@ body:after{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:n
 header,.DZ13He,.gyPpGe,.SbLVJc,.ho072b,.NlbfTe,.OYjoX,.qK3bcf,[aria-label="Configurações"],[aria-label="Abrir barra lateral"],[aria-label="Nova conversa"],[aria-label="Microfone"],[aria-label^="Adicione arquivos"],#sfooter{display:none!important}
 body :is(div,section,span,p,button,a,textarea,li,strong,em,h1,h2,h3,h4,td,th,ul,ol,article,main,footer,aside,form,b){
  color:#642e17!important;background-color:transparent!important;background-image:none!important;
- font-family:"Segoe UI",sans-serif!important;font-size:21px!important;line-height:1.18!important;
+ font-family:ValeLocal,"Segoe UI",sans-serif!important;font-size:21px!important;line-height:1.18!important;
  border-color:#d89549!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important
 }
 body .I6JwNc{margin-inline:auto!important;width:calc(100% - 24px)!important;max-width:100%!important}
@@ -67,3 +67,7 @@ body .y4VEUd:has(textarea.ITIRGe){bottom:10px!important}
 @media(max-width:560px){
  body :is(.Rty6Hf,.t0ITR){grid-column:1/-1!important;width:calc(100% - 36px)!important;margin-inline:18px!important;max-width:none!important}
 }
+
+/* Hide the Google Updates control, keeping article text and wiki links. */
+html body [data-codex-updates],
+html body :is(button,[role=button],[role=tab],summary,a,[jsaction]):is([aria-label="Atualizações" i],[aria-label="Updates" i]):not(.codex-sources *){display:none!important}

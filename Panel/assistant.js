@@ -25,6 +25,12 @@
   }, true);
   function clean(node) {
     if (node.nodeType === 3) {
+      if (/^(Atualizações|Updates)$/i.test(node.data.trim())) {
+        const control=node.parentElement?.closest('button,[role="button"],[role="tab"],summary,a, [jsaction]');
+        if (control && !control.closest('.codex-sources,.UAbVe') &&
+            /^(Atualizações|Updates)$/i.test(control.textContent.trim()))
+          control.setAttribute('data-codex-updates','');
+      }
       if (node.data.includes(hint) && !node.parentElement?.closest('script,style,textarea,[contenteditable]'))
         node.data = node.data.replace(hint,'').trimEnd();
     } else if(node.nodeType === 1) {

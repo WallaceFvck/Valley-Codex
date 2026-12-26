@@ -40,6 +40,7 @@ partial class PanelWiki : Form {
     const string topics="Lendário|Peixes lendários|Lenda|Lenda II|Pesca|Peixes|Peixe-gelo|Tamboril|Carpa mutante|Peixe-carmim|Abóbora|Abigail|Árvores frutíferas|Árvore|Aldeões|Animais|Amizade|Aniversários|Apanhador de óleo|Artesanato|Aspersor|Aço|Baú|Barril|Carvão|Café|Calendário|Casamento|Caverna da Caveira|Centro Comunitário|Coleções|Construções|Clima|Conjuntos|Culinária|Estábulo|Estações|Estufa|Ferramentas|Festivais|Galpão|Galinha|Grão de café|Habilidades|Ilha Gengibre|Inverno|Irídio|Lavouras|Leite|Madeira de lei|Melão|Minas|Minério de irídio|Missões|Morango|Outono|Primavera|Profissões|Pântano|Queijo|Salmão|Sementes|Tesouro|Verão|Vulcão|Vinho|Óleo de trufas|Pêssego|Maçã|Romã|Coração|Relíquia|Fóssil|Pé de coelho|Pimentão|Rabanete|Tábua|Pólvora|Pão|Pássaro|Pérola";
     readonly WebView2 ai=new WebView2{Dock=DockStyle.Right,DefaultBackgroundColor=Color.FromArgb(255,237,189)};
     static bool IsGoogle(Uri u)=>u.Scheme=="https" && (u.Host=="www.google.com" || u.Host=="consent.google.com");
+    string directTarget;
     void Route(string url){
         if(!Uri.TryCreate(url,UriKind.Absolute,out var u))return;
         if(IsGoogle(u) && u.AbsolutePath=="/url"){
@@ -50,12 +51,18 @@ partial class PanelWiki : Form {
             if(u.Host==new Uri(origin).Host && u.AbsolutePath=="/mediawiki/index.php"){
                 var search=System.Web.HttpUtility.ParseQueryString(u.Query)["search"];
                 if(!string.IsNullOrWhiteSpace(search) && search.Length<=150){
-                    lookup=search;
-                    OpenTarget();
+                    query.Text=guide.Fix(search);
+                    directTarget=origin+Uri.EscapeDataString(query.Text.Replace(' ','_'));
+                    web.CoreWebView2.Navigate(directTarget);
                     return;
                 }
             }
-            web.CoreWebView2.Navigate("https://"+u.Host+u.PathAndQuery+u.Fragment);
+            var target="https://"+u.Host+u.PathAndQuery+u.Fragment;
+            if(web.CoreWebView2.Source==target && u.Fragment==""){
+                _=web.CoreWebView2.ExecuteScriptAsync("window.scrollTo(0,0)");
+                return;
+            }
+            web.CoreWebView2.Navigate(target);
         } else status.Text="🔒 ↗";
     }
     void SetWikiMemory(){
@@ -115,6 +122,16 @@ partial class PanelWiki : Form {
         ForeColor=Color.FromArgb(255,229,157);
         Padding=new Padding(6);
         Font=new Font("Segoe UI",10,FontStyle.Bold);
+        string faceCss="";
+        var file=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AlmanaqueDoVale","ValeLocal.ttf");
+        if(File.Exists(file))try{
+            faceCss="@font-face{font-family:ValeLocal;src:url(data:font/ttf;base64,"+Convert.ToBase64String(File.ReadAllBytes(file))+") format('truetype');font-display:block}";
+            if(AddFontResourceEx(file,16,IntPtr.Zero)>0){
+                fonts.AddFontFile(file);
+                Font=new Font(fonts.Families[0],16,FontStyle.Regular,GraphicsUnit.Pixel);
+                query.Font=new Font(fonts.Families[0],19,FontStyle.Regular,GraphicsUnit.Pixel);
+            }
+        }catch(Exception e){Debug.WriteLine(e.Message);}
         var bar=new TableLayoutPanel{Dock=DockStyle.Top,Height=49,ColumnCount=9,RowCount=1,BackColor=Color.FromArgb(177,85,36),Padding=new Padding(4)};
         foreach(int w in new[]{44,44,100,0,98,66,44,360,44}) bar.ColumnStyles.Add(new ColumnStyle(w==0?SizeType.Percent:SizeType.Absolute,w==0?100:w));
         Button Button(string text,Action click){
@@ -169,14 +186,44 @@ partial class PanelWiki : Form {
                 core.NewWindowRequested+=(_,a)=>{a.Handled=true;if(Allowed(a.Uri))core.Navigate(a.Uri);};
                 core.NavigationStarting+=(_,a)=>{
                     a.Cancel=!Allowed(a.Uri) && !a.Uri.StartsWith("data:text/html",StringComparison.OrdinalIgnoreCase);
+                    if(!a.Cancel && a.Uri!=directTarget)directTarget=null;
                     if(!a.Cancel){article=null;UpdateStar();}
                     status.Text=a.Cancel?"🔒 ↗":"…";
                 };
                 web.KeyDown+=(_,a)=>{if(Shortcut(a.KeyData))a.Handled=true;};
-                const string faceCss="";
-                home=home.Replace("</style>",faceCss+"body,small,h1{font-family:Segoe UI!important}body{font-size:20px}small{font-size:19px}main{background:linear-gradient(#ffedbd,#ffd080)}nav a{box-shadow:inset 0 -5px #ffcf80,0 4px #98451f}</style>");
+
+                home=home.Replace("</style>",faceCss+"body,small,h1,nav a,section a{font-family:ValeLocal,Segoe UI!important}body{font-size:20px}small{font-size:19px}main{background:linear-gradient(#ffedbd,#ffd080)}nav a{box-shadow:inset 0 -5px #ffcf80,0 4px #98451f}</style>");
                 string css=faceCss+Asset("theme.css");
-                await core.AddScriptToExecuteOnDocumentCreatedAsync("if(location.hostname==='stardewvalleywiki.com'||location.hostname.endsWith('.stardewvalleywiki.com')){document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('#mw-content-text')){let s=document.createElement('style');s.textContent=`"+css+"`;document.head.appendChild(s);"+Asset("sidebar.js")+"}})}");
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(@"
+                    if(top===self && (location.hostname==='stardewvalleywiki.com'||location.hostname.endsWith('.stardewvalleywiki.com'))){
+                        const style=document.createElement('style');
+                        style.textContent=`"+css+@"`;
+                        const gate=new MutationObserver(()=>{
+                            const root=document.documentElement;
+                            if(!root)return;
+                            root.style.setProperty('opacity','0','important');
+                            if(document.head){document.head.append(style);gate.disconnect();}
+                        });
+                        gate.observe(document,{childList:true,subtree:true});
+                        document.addEventListener('DOMContentLoaded',async ()=>{
+                            gate.disconnect();
+                            const root=document.documentElement;
+                            if(!document.querySelector('#mw-content-text')){
+                                style.remove();root.style.removeProperty('opacity');return;
+                            }
+                            document.head.append(style);
+                            if(getComputedStyle(root).getPropertyValue('--codex-themed').trim()!=='1'){
+                                document.body.textContent='Valley Codex / CSS / F5';
+                                root.style.removeProperty('opacity');return;
+                            }
+                            try{
+                                "+Asset("sidebar.js")+@"
+                            }finally{
+                                await document.fonts.load('20px ValeLocal').catch(()=>{});
+                                root.style.removeProperty('opacity');
+                            }
+                        },{once:true});
+                    }");
                 core.SourceChanged+=(_,a)=>{
                     if(!a.IsNewDocument){
                         article=Guide.Article(core.Source);
@@ -198,6 +245,12 @@ partial class PanelWiki : Form {
                 };
                 core.NavigationCompleted+=async (_,a)=>{
                     if(a.WebErrorStatus==CoreWebView2WebErrorStatus.OperationCanceled)return;
+                    if(directTarget!=null && core.Source==directTarget && a.HttpStatusCode==404){
+                        directTarget=null;
+                        lookup=query.Text;
+                        OpenTarget();
+                        return;
+                    }
                     article=a.IsSuccess?Guide.Article(core.Source):null;
                     guide.Visit(article);
                     UpdateStar();
