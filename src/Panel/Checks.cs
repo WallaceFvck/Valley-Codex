@@ -18,7 +18,7 @@ partial class PanelWiki
             Check("regions",Language.Resolve("PT_br")=="pt" && Language.Resolve("zh-CN")=="zh");
             if(Environment.GetCommandLineArgs().Length==4 && (Environment.GetCommandLineArgs()[3]=="progress" || Environment.GetCommandLineArgs()[3]=="diary")){
                 var coreTest=web.CoreWebView2;
-                progress=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\progress-test.json"));
+                progress=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\progress-test.json"));
                 RefreshProgress();
                 await Task.Delay(250);
                 if(Environment.GetCommandLineArgs()[3]=="diary"){await CheckDiary(Check);return;}

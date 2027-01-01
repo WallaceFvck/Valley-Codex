@@ -1,4 +1,4 @@
-# Guia do Valley Codex 3.0.0-beta.7
+# Guia do Valley Codex 3.0.0
 
 ## Diário da Coruja
 

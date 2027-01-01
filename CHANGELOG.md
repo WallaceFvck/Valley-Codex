@@ -1,5 +1,11 @@
 # Valley Codex
 
+## 3.0.0
+
+- The Owl Diary opens in Simple mode. Press Enter to add a task, star it to pin it in-game and switch to Advanced for scheduling and progress tracking.
+- My farm brings together daily reports, crop forecasts, stock reservations, animal care and production planning.
+- The new screenshot gallery shows the Windows panel in English. The source tree now separates the SMAPI mod, desktop panel and shared language support.
+
 ## 3.0.0-beta.7
 
 - O Diário abre no modo Simples. Adicione tarefas com Enter, marque as concluídas e use a estrela para fixá-las no jogo.

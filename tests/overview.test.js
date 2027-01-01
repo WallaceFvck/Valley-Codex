@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;
 global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-for(const f of ['planner','projects','farmPlans','overview'])require('../Panel/'+f);
+for(const f of ['planner','projects','farmPlans','overview'])require('../src/Panel/'+f);
 function context(){
  const c=structuredClone(require('./diary-test.json'));
  Object.assign(c,structuredClone(require('./projects.json')),{today:43,day:16,time:900,season:'summer',mine:120,money:3100,

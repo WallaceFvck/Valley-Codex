@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict');
 global.window=global;
 global.document={documentElement:{lang:'pt'}};
-require('../Panel/planner');
-require('../Panel/projects');
-require('../Panel/farmPlans');
+require('../src/Panel/planner');
+require('../src/Panel/projects');
+require('../src/Panel/farmPlans');
 const row=(key,current=0,total=1)=>({key,name:key,current,total});
 const entries={
  fish:[row('Polvo'),row('Atum',1),row('Chuva'),row('Bloqueado')],

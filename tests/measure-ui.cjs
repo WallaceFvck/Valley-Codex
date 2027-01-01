@@ -2,7 +2,7 @@
 const path=require('node:path'), {performance}=require('node:perf_hooks');
 global.window=global;global.document={documentElement:{lang:'pt'}};
 for(const module of ['planner','projects','farmPlans','stockroom','agriculture','operations','overview','advisor'])
- require(path.resolve(process.argv[2]||'Panel',module+'.js'));
+ require(path.resolve(process.argv[2]||'src/Panel',module+'.js'));
 const c=structuredClone(require('./assistant.json'));
 const parts=c.goals.planning.recipes['craft|Chest'];
 for(let i=0;i<500;i++)c.goals.stock['(O)extra'+i]=Array.from({length:20},(_,j)=>[10,j%2,j+2]);

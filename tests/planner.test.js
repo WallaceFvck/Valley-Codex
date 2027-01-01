@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 global.window=global;
 global.document={documentElement:{lang:'pt-BR'}};
-require('../Panel/planner.js');
+require('../src/Panel/planner.js');
 const c=structuredClone(require('./diary-test.json'));
 c.state.tasks=[];
 c.hasRod=true;

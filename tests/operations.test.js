@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-for(const f of ['planner','projects','farmPlans','stockroom','agriculture','operations','overview'])require('../Panel/'+f);
+for(const f of ['planner','projects','farmPlans','stockroom','agriculture','operations','overview'])require('../src/Panel/'+f);
 const context=()=>structuredClone(require('./operations.json'));
 const {herd,actions,eta,compare,finance}=farmOps;
 test('animal states and silo plus trough coverage',()=>{

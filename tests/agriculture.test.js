@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const test=require('node:test');
 global.window=global;
 global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-for(const file of ['planner','projects','agriculture','overview'])require('../Panel/'+file);
+for(const file of ['planner','projects','agriculture','overview'])require('../src/Panel/'+file);
 const context=()=>({...structuredClone(require('./diary-test.json')),today:24,day:25,season:'spring',goals:structuredClone(require('./crops.json'))});
 const crop=id=>context().goals.planting.find(p=>p.seed==='(O)'+id);
 const calc=(day,id,settings={})=>agriculture.calculate({...context(),today:day},crop(id),{quantity:1,offset:0,...settings});

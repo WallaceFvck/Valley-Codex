@@ -2,9 +2,9 @@ const assert=require('node:assert/strict');
 const test=require('node:test');
 global.window=global;
 global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-require('../Panel/planner');
-require('../Panel/projects');
-require('../Panel/farmPlans');
+require('../src/Panel/planner');
+require('../src/Panel/projects');
+require('../src/Panel/farmPlans');
 const row={key:'1',name:'Peixe',current:0,total:1};
 global.perfection={data:{goals:[{id:'fish',entries:[row]}]}};
 function context(){

@@ -20,9 +20,9 @@ partial class PanelWiki {
    startDelivery=()=>delivery.Start();
    showOwl(false);Log("min "+nest.Width);showOwl(true);Log("max "+nest.Width);
    session="demo";
-   diary=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\tests\diary-test.json"));
+   diary=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\diary-test.json"));
    diary=diary.Replace("\"windows\": {}", "\"windows\":{\"Bagre\":{\"id\":\"(O)143\"},\"Enguia\":{\"id\":\"(O)148\"}}");
-   progress=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\tests\progress-test.json"));
+   progress=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\progress-test.json"));
    openDiary=true;RefreshProgress();
    await Task.Delay(600);
    await Snap(o,"owl-home");

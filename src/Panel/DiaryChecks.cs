@@ -12,7 +12,7 @@ partial class PanelWiki
         processId="test-"+Guid.NewGuid().ToString("N");
         using var channel=System.IO.MemoryMappedFiles.MemoryMappedFile.CreateNew("CodexDiary-"+processId,1048576);
         using var changed=new System.Threading.EventWaitHandle(false,System.Threading.EventResetMode.AutoReset,"CodexWiki-"+processId+"edit");
-        diary=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\diary-test.json"));
+        diary=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\diary-test.json"));
         var originalDiary=diary;
         RefreshProgress();
         await Task.Delay(180);
@@ -65,7 +65,7 @@ partial class PanelWiki
         await Test("simple no overflow","return document.documentElement.scrollWidth<=innerWidth");
         await Test("simple confirmed delete","q('.tasktext').click();q('.delete').click();if(!q('.entry'))return false;q('.delete').click();return !q('.entry')&&!!q('.empty')");
         Size=simpleSize;await Task.Delay(180);
-        var sampleUX=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\assistant.json"));
+        var sampleUX=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\assistant.json"));
         await Test("UX owl protects editor","const d="+sampleUX+";updateDiary(d,'demo',null);openDiary();q('.primary').click();const f=q('form input');f.value='Guardar ovo';const mines=localOwl('Como preparar uma ida às minas?'),friends=localOwl('Como aumentar a amizade?');localOwl('Centro Comunitário');return f.isConnected&&f.value==='Guardar ovo'&&/mochila|kit/.test(mines)&&/Converse|dar|presentes/.test(friends)");
         await Test("UX owl explicit view","const x=owlReply('Como aumentar a amizade?');return x.local&&x.target.view===2&&x.target.term.length>0&&q('form input').value==='Guardar ovo'");
         check("online disclosure and reply labels",await chat.CoreWebView2.ExecuteScriptAsync(@"(()=>{
@@ -184,7 +184,7 @@ partial class PanelWiki
         await Test("restore slots","a('.top button')[1].click();q('.pin-limit').value='8';q('.primary').click();return q('.hud-count').innerText.includes('6/8')");
         await Task.Delay(150);
         check("persist limit",lastState.Contains("\"pinLimit\":8"));
-        var goals=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\projects.json"));
+        var goals=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\projects.json"));
         await Test("deadline order and warning",@"const data="+diary+@";
             Object.assign(data,"+goals+@");
             data.state.tasks=[];data.state.mode=0;data.ripe=5;data.dry=3;data.machines=4;data.rain=false;
@@ -227,7 +227,7 @@ partial class PanelWiki
         check("persist museum",lastState.Contains("\"kind\":\"museum\""));
         await Test("timed donation duplicate","window.importPlan('0 | Doar 1× Esmeralda ao Museu, perto do Ferreiro, entre 8h e 18h.');q('.primary').click();return !!q('.paper .warning')&&!!q('.draft')");
         await Test("postpone one day","a('.tabs button')[0].click();const n=a('.entry').length;q('.postpone').click();return a('.entry').length===n-1 && q('.warning').textContent.includes('14')");
-        var crops=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\crops.json"));
+        var crops=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\crops.json"));
         await Test("crop overview and warnings",@"const data="+diary+@";data.goals="+crops+@";
             Object.assign(data,{today:24,day:25,season:'spring',rain:false,dry:4,ripe:2,birthday:null});data.state.tasks=[];
             updateDiary(data,'demo',null);openDiary();q('.top button').click();farmView();
@@ -245,7 +245,7 @@ partial class PanelWiki
         await Test("review planting","const f=q('.ag-qty');f.value=20;f.dispatchEvent(new Event('input',{bubbles:true}));q('.ag-review').click();return a('.draft').length===2&&a('.draft input[type=number]').map(x=>x.value).join(',')==='88,96'");
         await Test("save planting","q('.primary').click();return a('.entry').length===2");
         await Test("crop reminder","q('.top button').click();farmView();q('.farm-crops').click();q('.ag-row.ready .ag-remind').click();return a('.draft').length===1&&q('.draft input[type=number]').value==='0'");
-        var stock=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\stock.json"));
+        var stock=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\stock.json"));
         Width=1220;await Task.Delay(220);
         await Test("open stock",@"const data="+diary+@";data.goals="+stock+@";data.state.tasks=[];data.money=5000;
           updateDiary(data,'demo',null);openDiary();q('.top button').click();farmView();q('.farm-stock').click();
@@ -286,7 +286,7 @@ partial class PanelWiki
                 await Test("sale IPC from temporary farm","return q('.stock-answer').textContent.includes('275 livres')&&q('.stock-panel').textContent.includes('Silo')&&q('.stock-grade').textContent.includes('23, 19')");
             }
         }
-        var ops=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\operations.json"));
+        var ops=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\operations.json"));
         Width=1220;await Task.Delay(200);
         await Test("farm menu","const d="+diary+";Object.assign(d,"+ops+");updateDiary(d,'demo',null);openDiary();q('.top button').click();farmView();return !!q('.farm-animals')&&q('.alerts').innerText.includes('feno')&&!!q('.farm-economy')");
         await Test("animal summary","q('.farm-animals').click();return a('.ops-animals-list .ops-row').length===2&&q('.ops-animals-list').innerText.includes('Luna')&&q('.ops-animals-list').innerText.includes('Leite')");
@@ -309,7 +309,7 @@ partial class PanelWiki
         await Capture("economy-small");
         await Test("compact machines","q('.ops-machines').click();return document.documentElement.scrollWidth<=innerWidth");
         await Test("compact animals","q('.ops-animals').click();return document.documentElement.scrollWidth<=innerWidth");
-        var sample=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\assistant.json");
+        var sample=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\..\tests\assistant.json");
         if(File.Exists(sample)){
             var farm=File.ReadAllText(sample);
             await Test("assistant sample","const d="+farm+";updateDiary(d,'demo',null);return !!q('.adv-update')");

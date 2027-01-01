@@ -1,7 +1,7 @@
-Valley Codex 3.0.0-beta.7
+Valley Codex 3.0.0
 Windows x64 | Stardew Valley 1.6 | SMAPI 4.1.0+ | Edge WebView2 Runtime
 
-3.0.0-beta.7 • Assistente pessoal
+3.0.0 • Assistente pessoal
 O Diário começa em Simples. Digite e pressione Enter. Use Avançado para agendar e automatizar tarefas.
 F6 abre os guias. Em Minha fazenda, Menu reúne as ferramentas por assunto. Use Resumo do dia
 para consultar a manhã ou a noite e Menu > Perfil e avisos para personalizar.

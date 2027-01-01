@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 global.document={documentElement:{lang:'pt'}};
 global.window=global;
-require('../Panel/planner');
-require('../Panel/projects');
+require('../src/Panel/planner');
+require('../src/Panel/projects');
 const c=structuredClone(require('./projects.json'));
 Object.assign(c,{state:{tasks:[],mode:1},day:26,today:25,time:900,money:3600,windows:{},mine:2});
 const f=c.goals;

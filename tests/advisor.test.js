@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-for(const f of ['planner','projects','farmPlans','stockroom','agriculture','operations','overview','advisor'])require('../Panel/'+f);
+for(const f of ['planner','projects','farmPlans','stockroom','agriculture','operations','overview','advisor'])require('../src/Panel/'+f);
 const sample=()=>structuredClone(require('./assistant.json'));
 test('inventory and holds are not double counted for batch crafting',()=>{
  const c=sample(),book=stockroom.ledger(c),parts=c.goals.planning.recipes['craft|Chest'];

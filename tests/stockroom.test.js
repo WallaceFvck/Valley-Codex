@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 global.window=global;global.document={documentElement:{lang:process.env.CODEX_TEST_LANG||'pt'}};
-for(const n of ['planner','projects','farmPlans','stockroom','agriculture','overview'])require('../Panel/'+n);
+for(const n of ['planner','projects','farmPlans','stockroom','agriculture','overview'])require('../src/Panel/'+n);
 const wood='(O)388',stone='(O)390',melon='(O)254';
 const context=()=>({...structuredClone(require('./diary-test.json')),goals:structuredClone(require('./stock.json')),money:5000,state:{mode:1,tasks:[],holds:[]}});
 const task=(key,kind='construction',goal=1)=>({key,kind,title:key,goal});
