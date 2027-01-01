@@ -19,7 +19,10 @@ html body #content.mw-body,html body #content{margin:8px 8px 8px 202px!important
 html body.compact #content.mw-body,html body.compact #content{margin-left:48px!important}
 #content :is(p,li,div,span,td,th,a,ul,small),html body #content :is(h1,h2,h3){font-family:ValeLocal,'Segoe UI',sans-serif!important;line-height:1.24!important}
 #content :is(p,li,.searchresult,.mw-search-result-heading,.mw-parser-output,#bodyContent,.vector-body){font-size:24px!important}
-html body #content h1{font-size:38px!important}
+html body #content h1{font-size:34px!important;background:#40643e!important;color:#fff2c8!important;border:2px solid #93471f!important;padding:8px 14px!important;text-shadow:none!important;box-shadow:inset 0 3px #789452;overflow-wrap:anywhere}
+html body #content h1 :is(span,i,b){color:inherit!important;text-shadow:none!important}
+html body #content :is(h1,h2,h3){font-weight:400!important}
+html body #content h2{background:#ffe1a0!important;padding:5px 10px!important}
 html body #content h2{font-size:31px!important}
 #content .mw-search-results{margin:0!important;width:auto!important;max-width:none!important}
 #content .mw-search-results li{list-style:none;padding:10px 16px!important;background:#fff6d9;border:2px solid #d4954a;box-shadow:0 3px #e3aa5c;margin:12px 0}
@@ -29,7 +32,7 @@ html body #content h2{font-size:31px!important}
 #codex-toggle{top:8px;height:42px;background:#ffcd70;cursor:pointer;box-shadow:inset 0 -4px #e89344}
 #codex{top:55px;bottom:8px;overflow:auto;padding:7px}
 #codex a,#codex strong{display:block;padding:4px 8px;color:#63321d;overflow-wrap:anywhere;text-decoration:none}
-#codex strong{background:#985028;color:#fff1bf;margin:4px 0}
+#codex strong{background:#40643e;color:#fff1bf;margin:4px 0}
 #codex a:hover,#codex-toggle:hover{background:#fff4c5;color:#225b39}
 .compact #codex{display:none}
 .compact #codex-toggle{width:36px}
@@ -45,7 +48,7 @@ html body #content #infoboxtable{
 }
 html body #content #infoboxtable :is(td,th,a,span,div){white-space:normal!important;font-size:20px!important}
 html body #content #infoboxtable table{max-width:100%!important;margin-inline:0!important}
-html body #content #infoboxtable #infoboxheader{background:#8b411e!important;color:#fff2bd!important;font-size:26px!important}
+html body #content #infoboxtable #infoboxheader{background:#40643e!important;color:#fff2bd!important;font-size:26px!important}
 html body #content #infoboxtable :is(#infoboxsection,#infoboxdetail,#infoboxlabel,th){
   background:#ffce7b!important;color:#53230c!important;padding:3px 6px!important
 }

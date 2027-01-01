@@ -188,7 +188,39 @@
       return null;
     }
     auto=null;
+    window.codexStartTurn?.();
     send.click();
     return true;
   };
+})();
+
+(() => {
+ if(top!==self || location.hostname!=='www.google.com')return;
+ let previous='',count=0,last='',since=0;
+ const turns=()=>[...document.querySelectorAll('.Zkbeff')].filter(x=>x.offsetWidth && !x.parentElement.closest('.Zkbeff'));
+ window.codexStartTurn=()=>{
+  const all=turns(); count=all.length;
+  previous=all.at(-1)?.innerText||'';last='';since=0;
+ };
+ window.codexRead=()=>{
+  const all=turns(),node=all.at(-1);
+  if(!node||all.length<=count && node.innerText===previous)return null;
+  if([...document.querySelectorAll('[aria-label="Parar"],[aria-label="Stop"]')].some(x=>x.offsetWidth))return null;
+  const links=[...node.querySelectorAll('.codex-sources a')].map(a=>[a.textContent,a.href]).slice(0,6);
+  const parts=[...node.children].filter(x=>x.offsetWidth>5 && !x.matches('h3.iMqumd,.codex-sources,button'));
+  let text=parts.map(x=>x.innerText).join('\n').replace(/\u00a0/g,' ').trim();
+  const footer=node.querySelector('.v4bSkd')?.innerText?.trim();
+  if(footer)text=text.split(footer)[0].trim();
+  text=text.split(/\n(?:A IA pode cometer erros|AI can make mistakes|Wiki\s*\n)/i)[0].trim();
+  text=text.replace(/\s*\[(?:Início|Fim) do texto destacado\]\s*|\s*\[(?:Start|End) of highlighted text\]\s*/gi,' ').replace(/ +([.,;?!])/g,'$1').trim();
+  if(!text)return null;
+  if(text!==last){since=performance.now();last=text;return null}
+  if(performance.now()-since<1650)return null;
+  const block=text.match(/VC-BEGIN([\s\S]*?)VC-END/i);
+  if(block)text=block[1].trim();
+  else if(/VC-BEGIN/i.test(text))return null;
+  // Filter before the reply reaches the chat, planner or diary import.
+  text=text.replace(/(?:google\s*(?:ai\s*mode|ai|ia)?|modo ia|ai mode|\bgemini\b)/ig,'{{3}}');
+  return {text:text.slice(0,16000),links};
+ };
 })();

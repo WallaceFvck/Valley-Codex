@@ -7,7 +7,7 @@ if ($LASTEXITCODE) { throw 'Panel build failed' }
 $version = (Get-Content manifest.json -Raw | ConvertFrom-Json).Version
 $stage = New-Item -Type Directory -Path "bin/package-$([guid]::NewGuid())/ValleyCodex"
 $panel = New-Item -Type Directory -Path "$stage/Panel"
-Copy-Item manifest.json,bin/Release/net6.0/ValleyCodex.dll,INSTALL.txt $stage
+Copy-Item manifest.json,bin/Release/net6.0/ValleyCodex.dll,INSTALL.txt,CHANGELOG.md,docs/assistente.md $stage
 $build = 'Panel/bin/Release/net48'
 foreach ($pattern in 'Panel.exe','Panel.exe.config','icon.png','Jersey10-Regular.ttf','Jersey10-OFL.txt','*.js','*.css','*.html','WebView2Loader.dll','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll') {
     Copy-Item "$build/$pattern" $panel

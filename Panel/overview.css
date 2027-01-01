@@ -1,0 +1,38 @@
+body:not(.writing):has(.farm-board) main{margin:14px auto;padding:20px 24px;width:min(95%,920px)}
+body:not(.writing):has(.farm-board) main>small,body:not(.writing):has(.farm-board) main>span{display:none}
+body:has(.farm-board) h1{font-size:36px;margin:0 0 9px}
+#diary .farm-board{background:#fff3ce;border:3px solid #844320;box-shadow:0 3px #cc7831;font-size:21px}
+#diary .farm-head,#diary .farm-strip,#diary .farm-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+#diary .farm-head{background:#40643e;color:#fff4c9;padding:9px 15px;box-shadow:inset 0 3px #779655}
+#diary .farm-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 15px;min-width:0}
+#diary .farm-name span{font-size:29px;text-shadow:0 2px #233f2b}
+#diary .farm-balance{color:#ffe390;font-size:26px}
+#diary .farm-balance:before{content:'';display:inline-block;width:11px;height:13px;background:#fac541;border:2px solid #643c18;box-shadow:inset 3px 2px #fff09b,inset -3px -2px #cd751c;margin-right:7px}
+#diary .farm-strip{background:#ffe1a0;padding:6px 14px;border-bottom:2px solid #d79c53;font-size:20px}
+#diary .farm-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#diary .farm-col{padding:10px 13px;min-width:0}
+#diary .offers{border-left:2px solid #e5bd80}
+#diary .farm-col h3{font-size:25px;font-weight:400;margin:0 0 3px;color:#a13c20}
+#diary .offers h3{color:#386337}
+#diary .farm-col h3:before{content:'!';display:inline-block;text-align:center;width:19px;font-size:20px;background:#ad4520;color:#fff4cf;margin-right:8px}
+#diary .offers h3:before{content:'+';background:#507535}
+#diary .farm-item{position:relative;display:block;width:100%;text-align:left;border:0;box-shadow:none;background:transparent;padding:6px 18px 6px 3px;line-height:1.03;overflow-wrap:anywhere}
+#diary .farm-item+.farm-item{border-top:1px dashed #d9ae70}
+#diary button.farm-item .destination{display:block;margin-top:4px;font-size:18px;color:var(--leaf);text-decoration:underline;text-underline-offset:2px}
+#diary .farm-item div,#diary .farm-quiet{font-size:18px;color:#805032;margin-top:3px}
+#diary .farm-quiet{padding:6px 3px}
+#diary button.farm-item:hover,#diary .farm-fold summary:hover{background:#ffdf94;color:#53321d}
+#diary .farm-fold summary{cursor:pointer;padding:4px 2px;color:#71411f;font-size:19px}
+#diary .farm-lower:not(:empty){border-top:2px solid #e2b578;padding:5px 13px;background:#ffebbb;display:flex;flex-wrap:wrap;gap:0 22px}
+#diary .farm-lower details[open]{width:100%}
+#diary .farm-foot{justify-content:center;padding:8px 10px 12px;background:#ffdf99;gap:8px}
+#diary .farm-day{background:#507535;color:#fffbe0;border-color:#3b5424;box-shadow:0 3px #344f21}
+#diary .farm-day:hover{background:#395728;color:#fff}
+@media(max-width:610px){
+ body:not(.writing):has(.farm-board) main{padding:14px}
+ #diary .farm-columns{grid-template-columns:100%}
+ #diary .offers{border-left:0;border-top:2px solid #e5bd80}
+ #diary .farm-head,#diary .farm-strip{padding:7px 10px}
+ #diary .farm-col{padding:7px 10px}
+ #diary .farm-name span{font-size:25px}
+}

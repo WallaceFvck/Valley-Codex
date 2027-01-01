@@ -13,10 +13,39 @@ section h2{font-size:24px;margin:0;width:100%}
 section a{padding:5px 11px;font-size:21px;overflow-wrap:anywhere}
 @media(max-width:670px){main{padding:14px;width:94%}nav{gap:9px}nav a{font-size:20px}svg{max-width:44px}}
 @media(max-width:470px){nav{grid-template-columns:repeat(2,1fr)}}
-</style><main><small>✦ STARDEW VALLEY ✦</small><h1>{{0}}</h1>{{4}}
-<nav></nav><!--shelf--></main>
+#start{display:flex;flex-wrap:wrap;gap:10px;margin:16px auto;justify-content:center}
+#start button{font:inherit;padding:5px 14px;border:2px solid #975021;color:inherit;background:#fff2c5;box-shadow:0 3px #c27636;cursor:pointer}
+#start button:hover,#start button:focus-visible{background:#fffbd9;border-color:#507535}
+#start .plan{background:#507535;color:#fff9dd;border-color:#38531e;box-shadow:0 3px #384e22}
+#start .plan:hover,#start .plan:focus-visible{background:#42632b}
+#start article{width:100%;background:#fff2c5;text-align:left;border:2px solid #bc7036;padding:6px 15px;line-height:1.2}
+#start p{margin:8px 0}
+#start strong{color:#496a2a}
+#start kbd{font:inherit;border:1px solid #a6562a;background:#ffe39c;padding:0 4px}
+nav{margin-top:9px}
+</style><main><small>✦ STARDEW VALLEY ✦</small><h1>{{0}}</h1><span>{{4}}</span>
+<div id="diary"></div><div id="perfection"></div><div id="resources"><div id="start"><button aria-expanded="false" aria-controls="how"></button><article id="how" hidden></article></div><div id="library"><div id="wiki-label"></div><nav></nav><details id="shelf"><summary></summary><!--shelf--></details></div></div></main>
 <script>
-const palette=['','#562e23','#579638','#a4d446','#ed8830','#ffe679','#4da1bd','#a6e6e6','#bf5140','#ffb491','#9e6c52'];
+window.homeId='HOME_TOKEN';const palette=['','#562e23','#579638','#a4d446','#ed8830','#ffe679','#4da1bd','#a6e6e6','#bf5140','#ffb491','#9e6c52'];
+(()=>{
+ const pt=document.documentElement.lang.startsWith('pt'),t=(a,b)=>pt?a:b;
+ const guide=document.querySelector('#how'),toggle=guide.previousElementSibling;
+ const ask='ASK_BINDING';
+ const shortcuts=ask==='None'?t('Configure a tecla da coruja nos ajustes do mod.','Set the Owl key in mod settings.'):
+ t('Aponte para um item ou personagem no jogo. Use ','Point at an item or character in game. Press ')+'<kbd>'+ask+'</kbd>'+t(' para perguntar à coruja ou ',' to ask the Owl or ')+'<kbd>Shift + '+ask+'</kbd>'+t(' para abrir a wiki.',' to open the wiki.')+' <kbd>Ctrl + '+ask+'</kbd>'+t(' consulta o estoque e as reservas do item.',' checks stock and reservations for the item.');
+ toggle.textContent=t('Como usar o Codex','How to use the Codex');
+ toggle.onclick=()=>{guide.hidden=!guide.hidden;toggle.setAttribute('aria-expanded',String(!guide.hidden))};
+ for(const [heading,body] of [
+  [t('Encontre uma ferramenta','Find a tool'),t('Abra Minha fazenda e escolha Menu para ver todas as seções. Use Buscar na fazenda para itens, pessoas e receitas. A caixa superior pesquisa na Wiki online.','Open My farm, then Menu for all sections. Search farm finds items, people and recipes. The top field searches the online Wiki.')],
+  [t('Planeje o dia','Plan your day'),t('Escolha um objetivo no Planejador. Gere um plano local sem internet ou revise o pedido antes de enviá-lo à coruja. Só as tarefas confirmadas entram no Diário.','Choose a goal in the Planner. Make an offline plan or review a request before sending it to the Owl. Only tasks you confirm enter the diary.')],
+  [t('Acompanhe no jogo','Track in game'),t('No Diário, marque ☆ para exibir uma tarefa no painel do jogo. Clique na tarefa do painel para concluir ou use o botão direito para adiar.','In the diary, select ☆ to show a task in game. Click it on the panel to finish or right-click to postpone.')],
+  [t('Consulte a coruja','Ask the Owl'),shortcuts],
+  ['Wiki',t('Use Ctrl + L para buscar e Ctrl + D para favoritar uma página. Esc volta ao jogo.','Use Ctrl + L to search and Ctrl + D to bookmark a page. Esc returns to the game.')]]){
+  const p=document.createElement('p');p.innerHTML='<strong>'+heading+'</strong> • '+body;guide.append(p);
+ }
+ document.querySelector('#wiki-label').textContent=t('Guias da Wiki · Online','Wiki guides · Online');
+ document.querySelector('#shelf summary').textContent=t('Favoritos e recentes','Favorites and recent pages');
+})();
 for(let [name,path,rows] of [
 ['{{12}}','{{12}}','000110000/001231110/000121320/001141100/014545410/145445441/144444441/014444410/001111100'],
 ['{{13}}','{{13}}','000000000/000011000/001166110/116777761/167717661/116666610/001166100/000011000/000000000'],

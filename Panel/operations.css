@@ -1,0 +1,25 @@
+#diary .ops-links{padding-top:0}
+#diary .ops-links button{flex:1;max-width:220px}
+#diary .ops-page .ag-stat strong{font-size:clamp(20px,3.8vw,30px);overflow-wrap:anywhere}
+#diary .ops-page .ag-status{margin:10px 0}
+#diary .ops-page .ag-stat:last-child strong{color:#416527}
+#diary .ops-page .ops-review{margin:11px 0 6px}
+#diary .ops-page .sub{margin:8px 0}
+#diary .ops-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:9px 11px;background:#fff8dd;border-bottom:1px dashed #d49c51;border-left:5px solid #c78a43}
+#diary .ops-row>div{min-width:0;flex:1 1 160px}
+#diary .ops-row strong{font-size:23px;font-weight:400}
+#diary .ops-row>div div{font-size:19px;color:#79441c}
+#diary .ops-row>span{color:#416527}
+#diary .ops-good{border-left-color:#598237;background:#f3f4bf}
+#diary .ops-warn{border-left-color:#bb5325;background:#ffe1a6}
+#diary .ops-warn>span{color:#923816}
+#diary .ops-room{background:#ffe099}
+#diary .ops-page summary{padding:7px 9px;cursor:pointer;background:#ffe099;color:#703517;border-bottom:1px solid #c98a41}
+#diary .ops-page summary:hover{background:#ffdc81}
+#diary .ops-compare{padding:12px 0 4px}
+#diary .ops-compare h2{font-size:27px}
+@media(max-width:610px){
+ #diary .ops-page .ag-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #diary .ops-page .ag-controls{grid-template-columns:1fr}
+ #diary .ops-links button{padding:6px 4px}
+}

@@ -1,0 +1,147 @@
+{
+  "owner": "demo",
+  "today": 180,
+  "day": 13,
+  "date": "13 Outono • 2",
+  "season": "fall",
+  "time": 830,
+  "rain": true,
+  "snow": false,
+  "luck": 0.07,
+  "money": 12460,
+  "mine": 75,
+  "festival": false,
+  "passive": false,
+  "birthday": "Abigail",
+  "people": [
+    {
+      "id": "Abigail",
+      "name": "Abigail",
+      "gift": 0,
+      "hearts": 4
+    }
+  ],
+  "items": [
+    [
+      "(O)709",
+      "Madeira de lei"
+    ]
+  ],
+  "recipes": [
+    [
+      "Sprinkler",
+      "Aspersor"
+    ]
+  ],
+  "buildings": [
+    [
+      "Coop",
+      "Galinheiro"
+    ]
+  ],
+  "windows": {},
+  "ripe": 12,
+  "dry": 0,
+  "machines": 3,
+  "quests": [],
+  "bag": [],
+  "state": {"advancedTasks":true,
+    "tasks": [
+      {
+        "id": "0",
+        "title": "Presentear Abigail",
+        "project": "Amizades",
+        "kind": "gift",
+        "key": "Abigail",
+        "goal": 1,
+        "start": 0,
+        "value": 0,
+        "day": 180,
+        "finished": 0,
+        "done": false,
+        "pin": true,
+        "repeat": 0
+      },
+      {
+        "id": "1",
+        "title": "Recolher os queijos do celeiro",
+        "project": "Fazenda",
+        "kind": "",
+        "key": "",
+        "goal": 1,
+        "start": 0,
+        "value": 0,
+        "day": 180,
+        "finished": 180,
+        "done": true,
+        "pin": false,
+        "repeat": 1
+      },
+      {
+        "id": "2",
+        "title": "Pescar 5 peixes",
+        "project": "Pesca",
+        "kind": "fish",
+        "key": "",
+        "goal": 5,
+        "start": 0,
+        "value": 3,
+        "day": 180,
+        "finished": 0,
+        "done": false,
+        "pin": true,
+        "repeat": 0
+      },
+      {
+        "id": "3",
+        "title": "Juntar 30 madeiras de lei",
+        "project": "Estábulo",
+        "kind": "item",
+        "key": "(O)709",
+        "goal": 30,
+        "start": 0,
+        "value": 12,
+        "day": 180,
+        "finished": 0,
+        "done": false,
+        "pin": true,
+        "repeat": 0
+      },
+      {
+        "id": "4",
+        "title": "Chegar ao andar 80 das minas",
+        "project": "Minas",
+        "kind": "mine",
+        "key": "",
+        "goal": 80,
+        "start": 0,
+        "value": 75,
+        "day": 180,
+        "finished": 0,
+        "done": false,
+        "pin": true,
+        "repeat": 0
+      },
+      {
+        "id": "5",
+        "title": "Organizar baús da fazenda",
+        "project": "Fazenda",
+        "kind": "",
+        "key": "",
+        "goal": 1,
+        "start": 0,
+        "value": 0,
+        "day": 182,
+        "finished": 0,
+        "done": false,
+        "pin": false,
+        "repeat": 0
+      }
+    ],
+    "mode": 1,
+    "hud": 1,
+    "alpha": 95,
+    "corner": 0,
+    "notify": true
+  }
+}

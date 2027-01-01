@@ -16,6 +16,23 @@ partial class PanelWiki
         try{
             Check("fallback",Language.Resolve("xx-Mod")=="en" && Language.Resolve(null)=="en");
             Check("regions",Language.Resolve("PT_br")=="pt" && Language.Resolve("zh-CN")=="zh");
+            if(Environment.GetCommandLineArgs().Length==4 && (Environment.GetCommandLineArgs()[3]=="progress" || Environment.GetCommandLineArgs()[3]=="diary")){
+                var coreTest=web.CoreWebView2;
+                progress=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..\..\..\tests\progress-test.json"));
+                RefreshProgress();
+                await Task.Delay(250);
+                if(Environment.GetCommandLineArgs()[3]=="diary"){await CheckDiary(Check);return;}
+                Check("banner",await coreTest.ExecuteScriptAsync("!!document.querySelector('.banner')")=="true");
+                using(var img=File.Create("banner.png"))await coreTest.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,img);
+                Check("missing",await coreTest.ExecuteScriptAsync("document.querySelector('.banner').click();document.querySelectorAll('#perfection details').length===10")=="true");
+                Check("all",await coreTest.ExecuteScriptAsync("document.querySelector('#perfection input').click();document.querySelectorAll('#perfection details').length===11")=="true");
+                Check("guild",await coreTest.ExecuteScriptAsync("document.querySelectorAll('#perfection summary')[3].click();document.querySelector('#perfection details[open]').textContent.includes('124/150')")=="true");
+                await Task.Delay(250);
+                using(var img=File.Create("tracker.png"))await coreTest.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,img);
+                Check("refresh",await coreTest.ExecuteScriptAsync("updatePerfection({score:1,goals:[],waivers:0});document.querySelector('.pair').innerText.includes('100%')")=="true");
+                Check("back",await coreTest.ExecuteScriptAsync("document.querySelector('.tools button').click();document.querySelector('.banner').innerText.includes('100%')")=="true");
+                return;
+            }
             if(Language.Code!="pt"){
                 var browser=web.CoreWebView2;
                 Check("home",await browser.ExecuteScriptAsync("document.querySelectorAll('nav a').length===6 && [...document.querySelectorAll('nav a')].every(a=>a.href.startsWith('"+origin+"'))")=="true");
@@ -35,6 +52,9 @@ partial class PanelWiki
                 guide.Fix("caverna caveira")=="Caverna da Caveira" && guide.Fix("ancient fruit")=="Fruta Antiga");
             Check("unknown term",guide.Fix("Coisa de Mod")=="Coisa de Mod");
             Check("article filter",Guide.Article("https://example.org/Pesca")==null && Guide.Article(origin+"Pesca?q=x")==null);
+#if LIVE_CHECKS
+            if(Environment.GetEnvironmentVariable("OWL_PLAN_TEST")=="1"){await ProbeOwl();return;}
+#endif
             if(File.Exists("test-links.flag")){
                 Check("bundled font",Font.Name=="Jersey 10");
                 var browser=web.CoreWebView2;
@@ -123,4 +143,3 @@ partial class PanelWiki
         finally{Close();}
     }
 }
-

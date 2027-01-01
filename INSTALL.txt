@@ -1,10 +1,124 @@
-Valley Codex 1.0.2
+Valley Codex 3.0.0-beta.7
 Windows x64 | Stardew Valley 1.6 | SMAPI 4.1.0+ | Edge WebView2 Runtime
 
-Extract ValleyCodex into the game Mods folder. Keep Panel and its files together.
-Launch through SMAPI, load your farm and press F6. Internet access is required.
+3.0.0-beta.7 • Assistente pessoal
+O Diário começa em Simples. Digite e pressione Enter. Use Avançado para agendar e automatizar tarefas.
+F6 abre os guias. Em Minha fazenda, Menu reúne as ferramentas por assunto. Use Resumo do dia
+para consultar a manhã ou a noite e Menu > Perfil e avisos para personalizar.
+Buscar na fazenda encontra itens, pessoas e receitas sem internet.
+A barra superior pesquisa a Wiki online. Clique na Coruja para abrir a conversa.
+A Coruja consulta a fazenda localmente. Marque Coruja online para enviar o texto
+revisado a um serviço externo. O histórico e as reservas ficam fora do save.
+Leia assistente.md para conhecer as hipóteses das previsões.
 
-F8 asks Google AI Mode about the target under your cursor. The question includes
+F6 opens Home. Choose My farm for the daily report, Menu > Profile & alerts for
+preferences, and Search farm for local data. The top field searches the Wiki. The Owl works
+locally. Select Online Owl to send your reviewed text to an external service.
+
+2.0.0 • Animais, máquinas e economia
+Abra o Diário com F6 ou sua tecla configurada. Use Atualizar.
+Animais mostra carinho, coleta, lotação e feno estimado sem contar pasto.
+Máquinas agrupa equipamentos por estado e local. Os tempos são estimativas.
+Economia compara venda e processamento, mostra ouro livre e estima a colheita
+de sete dias. O histórico local registra variações observadas no saldo por até
+448 dias concluídos. Movimentos simultâneos podem ser agrupados. Não recupera dias anteriores
+à instalação. Os painéis são informativos e não executam tarefas na fazenda.
+
+2.0.0 • Animals, machines and economy
+Open the Diary with F6 or your configured key. Use Refresh.
+Animals shows petting, collection, housing capacity and hay coverage without grazing.
+Machines groups equipment by state and location. Times are estimates.
+Economy compares selling and processing, shows unreserved gold and estimates
+the next seven days of harvests. Local history tracks observed balance changes
+for up to 448 completed days. Simultaneous changes may be combined. No earlier history
+is imported. These views provide information only and do not automate farm work.
+
+1.9.0 • Estoque e projetos
+F6 > Minha fazenda > Estoque mostra as unidades livres por qualidade e os locais lidos.
+Ctrl + F8 sobre um objeto na mochila ou no baú abre a consulta de venda local.
+Se você mudou a tecla da Coruja, use Ctrl com a tecla configurada.
+Use Reservar para separar uma quantidade mínima com uma finalidade. Liberar
+remove uma reserva pessoal. As reservas ficam no Diário de cada jogador.
+Em Construções, escolha a obra e confirme a tarefa. Ouro e materiais ficam
+comprometidos até o início da obra, a exclusão ou a conclusão da tarefa.
+Confira condições, terreno e preços no construtor. O Codex não bloqueia,
+transfere, vende ou gasta recursos. Use Atualizar para obter uma nova leitura.
+Itens com o mesmo ID podem agrupar variantes. Confira também usos sem tarefa.
+
+1.9.0 • Stock and projects
+F6 > My farm > Stock lists free units by quality and location. Ctrl + F8 over an object in
+your backpack or a chest opens the local sale check. Use Ctrl with your Owl key
+if customized. Reserve or release personal holds. Confirm a building task to
+earmark its materials and gold until work starts or the task is removed or done.
+Check site, conditions and prices with the builder. Nothing is moved or sold.
+Use Refresh. Variants can share IDs. Check untracked needs too.
+
+1.8.0 • Assistente agrícola
+Abra F6 > Minha fazenda > Menu > Lavoura. Filtre os cultivos por local ou situação.
+Lembrar propõe uma tarefa manual na data prevista. Simular abre o cálculo da semente.
+Em Calcular plantio, use 0 para hoje. Informe o preço de compra por semente para
+calcular o custo das unidades que faltam. Confira a disponibilidade na loja.
+O cálculo considera crescimento por fases, bônus selecionados, rega diária e
+colheita imediata. Não inclui replantio, vasos, árvores nem resultados aleatórios.
+A estufa e a ilha usam uma janela de 28 dias para contar safras. A primeira
+colheita pode cair depois desse período. Use Atualizar para obter uma nova leitura.
+As datas já salvas no Diário não mudam automaticamente.
+
+1.8.0 • Crop assistant
+Open F6 > My farm > Menu > Crops. Filter by place or condition and choose Remind or Simulate.
+Use 0 for today. Enter the purchase price per seed to budget for missing seeds.
+Forecasts assume daily watering, immediate harvest and no replanting. Garden pots,
+trees and random yields are excluded. Greenhouse and island harvest counts cover
+28 days. Use Refresh. Saved reminders keep their original dates.
+
+1.7.0 • Visão geral da fazenda
+Abra o Codex com F6 e vá a Minha fazenda. A faixa verde mostra o horário do jogo.
+Em Confira primeiro e Se der tempo, clique para revisar uma sugestão ou abrir o
+Diário. Expanda Ver mais, Próximos passos e O que guardar quando aparecerem.
+O resumo funciona offline. As sugestões não bloqueiam itens nem gastam ouro.
+Use Atualizar para obter uma nova leitura. A pesca e os prazos são estimativas.
+
+1.7.0 • Farm overview
+Press F6 and choose My farm. The green bar shows the game time. Click a suggestion to
+review suggestions or open the diary. Expand Show more, Coming up and What to
+keep when available. The offline overview never locks items or spends gold.
+Use Refresh. Fishing and planting dates are estimates.
+
+1.6.5 • Planejamento
+Missões com prazo e o último dia de plantio de itens dos conjuntos têm prioridade.
+Os prazos de plantio estimam crescimento sem aceleradores. Confira a rega e o clima.
+A pesca diferencia Agora e Mais tarde. A informação vale para o horário consultado.
+Atualize e gere o plano novamente para conferir as mudanças na fazenda.
+Adiar em grupo preserva missões com prazo, aniversários e metas sazonais reconhecidas.
+O adiamento individual continua disponível.
+
+1.6.5 • Planning
+Timed quests and last planting days for bundle crops take priority. Estimates assume
+no growth boosts and regular watering. Fishing distinguishes now from later today.
+Refresh and regenerate the plan to refresh the snapshot. Bulk rescheduling
+skips recognized time-sensitive tasks. Individual deferral remains available.
+
+Guia rápido em português
+Extraia ValleyCodex na pasta Mods do jogo. Abra pelo SMAPI e carregue a fazenda.
+F6 abre o Codex. Esc volta ao jogo. Se mudou as teclas, use as dos seus ajustes.
+Aponte para um item ou personagem e pressione F8 para perguntar à coruja.
+Shift + F8 consulta a wiki. Ctrl + L busca e Ctrl + D salva uma página favorita.
+
+Em Planejar com a coruja, escolha um objetivo e gere sugestões. O plano local
+funciona sem internet. Na opção online, revise os dados antes de enviar.
+Confirme apenas as tarefas desejadas. Veja as próximas datas em Agenda.
+Para acompanhar uma tarefa durante o jogo, marque a estrela ao lado do nome.
+Clique na tarefa do painel para concluir ou use o botão direito para adiar.
+Abra Ajustes no Diário para configurar o painel e os avisos.
+
+Em Perfeição, abra uma categoria e use + para criar uma tarefa.
+Os diários ficam em %LOCALAPPDATA%\ValleyCodex\Diaries, separados dos saves.
+
+English
+Extract ValleyCodex into the game Mods folder. Keep Panel and its files together.
+Launch through SMAPI, load your farm and press F6. Internet access is required for the wiki and optional online Owl requests.
+
+F8 drafts a question for the Owl about the target under your cursor. The question includes
 its name, category and detected source mod. Shift + F8 searches the wiki instead.
 The wiki receives search terms and page requests. No saves or screenshots are sent.
 Ctrl + L searches, Ctrl + D toggles a favorite and Esc returns to the game.
@@ -13,3 +127,47 @@ The game language selects the wiki edition. Unsupported languages use English.
 Help and updates at https://github.com/WallaceFvck/Valley-Codex
 
 Jersey 10 is included under Panel/Jersey10-OFL.txt. Optional local font: %LOCALAPPDATA%\ValleyCodex\ValeLocal.ttf.
+
+Open Home > Perfection to see progress when you open the Codex. The local
+tracker works offline. Select a goal to see missing entries and click an
+entry to search the wiki online. Labels are available in Portuguese and English.
+Multiplayer uses the best farmer per goal. Partial credit estimates progress
+by completed Guild goals and individual Stardrops. Both totals include waivers.
+
+Owl Diary • Diário da Coruja
+Open Home > Owl Diary. Click a task name to edit or delete it. A star pins
+a task to the HUD. Settings lets you show 1 to 10 tasks per day (default 5).
+Future pins use no slots today. Extra pins wait in a queue if the limit
+is lowered. Click the HUD heading to collapse it.
+Settings include the HUD corner, opacity, notifications and visibility.
+Daily and weekly tasks restart on the next scheduled in-game day.
+Progress is stored per farm and player on this PC in
+%LOCALAPPDATA%\ValleyCodex\Diaries. The diary is separate from your save.
+Up to 300 tasks can be kept. Remove old completed tasks if you reach the limit.
+
+The local planner runs offline using templates and current game data.
+New catch, kill, forage, planting and crafting counts start when tracking
+begins. Other rules track current balance, inventory, gifts, hearts, mine
+depth, construction, bundle donations or perfection. Custom tasks can be
+completed manually. Fish and shop schedules are estimates and can vary.
+The Perfection view can add a category, an item or a plan to the diary.
+
+Click a HUD row to mark it done or reopen it in manual mode. Right-click
+a pending row to postpone it until tomorrow. Click the owl icon to open
+your diary. The Owl header on the toolbar expands or collapses the chat.
+
+Assistant > Ask the Owl shows the request before sending it to an external
+online service with the Owl's usual language and wiki guidance. Remove any
+details you do not want to share. A structured reply opens for review.
+You can also import the last answer or paste one task per line. Review dates
+and tracking rules before adding suggestions. The connection may vary by
+region. English and Portuguese diary labels are included. No API key is required.
+
+Diário da Coruja > Planejador > Centro Comunitário ou Museu
+Gere um plano local, filtre as pendências e revise as tarefas antes de adicionar.
+O plano considera a mochila e os baús acessíveis da fazenda. Gere de novo após
+entregas ou mudanças de estação. Geodos e escavações têm resultados aleatórios.
+
+Owl Diary > Assistant > Community Center or Museum
+Generate a local plan, filter remaining items and review before adding tasks.
+Rebuild after donations or a season change. Geode and digging results vary.

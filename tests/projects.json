@@ -1,0 +1,708 @@
+{
+ "goals": {
+  "stock": {
+   "(O)60": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "(O)535": [
+    [
+     3,
+     0,
+     0
+    ]
+   ],
+   "(O)16": [
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "(O)272": [
+    [
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  "crops": {},
+  "planting": [
+   {
+    "key": "(O)24",
+    "seed": "(O)472",
+    "days": 4,
+    "seasons": [
+     0
+    ]
+   },
+   {
+    "key": "(O)188",
+    "seed": "(O)473",
+    "days": 10,
+    "seasons": [
+     0
+    ]
+   },
+   {
+    "key": "(O)190",
+    "seed": "(O)474",
+    "days": 12,
+    "seasons": [
+     0
+    ]
+   },
+   {
+    "key": "(O)192",
+    "seed": "(O)475",
+    "days": 6,
+    "seasons": [
+     0
+    ]
+   },
+   {
+    "key": "(O)254",
+    "seed": "(O)479",
+    "days": 12,
+    "seasons": [
+     1
+    ]
+   },
+   {
+    "key": "(O)266",
+    "seed": "(O)485",
+    "days": 9,
+    "seasons": [
+     1
+    ]
+   },
+   {
+    "key": "(O)270",
+    "seed": "(O)487",
+    "days": 14,
+    "seasons": [
+     1,
+     2
+    ]
+   },
+   {
+    "key": "(O)272",
+    "seed": "(O)488",
+    "days": 5,
+    "seasons": [
+     2
+    ]
+   },
+   {
+    "key": "(O)276",
+    "seed": "(O)490",
+    "days": 13,
+    "seasons": [
+     2
+    ]
+   },
+   {
+    "key": "(O)280",
+    "seed": "(O)492",
+    "days": 10,
+    "seasons": [
+     2
+    ]
+   },
+   {
+    "key": "(O)421",
+    "seed": "(O)431",
+    "days": 8,
+    "seasons": [
+     1,
+     2
+    ]
+   },
+   {
+    "key": "(O)16",
+    "seed": "(O)495",
+    "days": 7,
+    "seasons": [
+     0
+    ]
+   }
+  ],
+  "forage": [
+   {
+    "key": "(O)18",
+    "season": 0,
+    "place": "Vila Pelicanos"
+   },
+   {
+    "key": "(O)20",
+    "season": 0,
+    "place": "Montanhas"
+   },
+   {
+    "key": "(O)16",
+    "season": 0,
+    "place": "Montanhas"
+   },
+   {
+    "key": "(O)16",
+    "season": 0,
+    "place": "Floresta Cinzaseiva"
+   },
+   {
+    "key": "(O)22",
+    "season": 0,
+    "place": "Floresta Cinzaseiva"
+   },
+   {
+    "key": "(O)18",
+    "season": 0,
+    "place": "Ponto de ônibus"
+   },
+   {
+    "key": "(O)20",
+    "season": 0,
+    "place": "Ponto de ônibus"
+   },
+   {
+    "key": "(O)22",
+    "season": 0,
+    "place": "Ponto de ônibus"
+   },
+   {
+    "key": "(O)16",
+    "season": 0,
+    "place": "Bosque Secreto"
+   },
+   {
+    "key": "(O)420",
+    "season": 1,
+    "place": "Bosque Secreto"
+   },
+   {
+    "key": "(O)420",
+    "season": 2,
+    "place": "Bosque Secreto"
+   },
+   {
+    "key": "(O)18",
+    "season": 0,
+    "place": "Ferrovia"
+   },
+   {
+    "key": "(O)20",
+    "season": 0,
+    "place": "Ferrovia"
+   },
+   {
+    "key": "(O)22",
+    "season": 0,
+    "place": "Ferrovia"
+   },
+   {
+    "key": "(O)20",
+    "season": 0,
+    "place": "Bosque"
+   },
+   {
+    "key": "(O)16",
+    "season": 0,
+    "place": "Bosque"
+   },
+   {
+    "key": "(O)420",
+    "season": 0,
+    "place": "IslandNorthCave1"
+   }
+  ],
+  "year": 2,
+  "greenhouse": false,
+  "structures": [
+   "Farmhouse",
+   "Greenhouse",
+   "Shipping Bin",
+   "Pet Bowl"
+  ],
+  "desert": false,
+  "joja": false,
+  "centerDone": false,
+  "canRead": true,
+  "museum": {
+   "total": 95,
+   "missing": [
+    {
+     "key": "(O)60",
+     "name": "Esmeralda",
+     "artifact": false,
+     "places": null,
+     "geodes": null
+    },
+    {
+     "key": "(O)96",
+     "name": "Pergaminho dos Anões",
+     "artifact": true,
+     "places": null,
+     "geodes": null
+    },
+    {
+     "key": "(O)97",
+     "name": "Pergaminho dos Anões II",
+     "artifact": true,
+     "places": null,
+     "geodes": null
+    },
+    {
+     "key": "(O)98",
+     "name": "Pergaminho dos Anões III",
+     "artifact": true,
+     "places": null,
+     "geodes": null
+    },
+    {
+     "key": "(O)99",
+     "name": "Pergaminho dos Anões IV",
+     "artifact": true,
+     "places": null,
+     "geodes": null
+    },
+    {
+     "key": "(O)100",
+     "name": "Ânfora Quebrada",
+     "artifact": true,
+     "places": [
+      "Vila Pelicanos"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)101",
+     "name": "Ponta de Flecha",
+     "artifact": true,
+     "places": [
+      "Montanhas",
+      "Floresta Cinzaseiva",
+      "Ponto de ônibus"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)103",
+     "name": "Boneco Antigo",
+     "artifact": true,
+     "places": [
+      "Montanhas",
+      "Floresta Cinzaseiva",
+      "Ponto de ônibus",
+      "Vila Pelicanos"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)104",
+     "name": "Joias Élficas",
+     "artifact": true,
+     "places": [
+      "Floresta Cinzaseiva"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)105",
+     "name": "Palito para Mascar",
+     "artifact": true,
+     "places": [
+      "Montanhas",
+      "Floresta Cinzaseiva",
+      "Vila Pelicanos"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)106",
+     "name": "Leque Ornamental",
+     "artifact": true,
+     "places": [
+      "Praia Pelicanos",
+      "Floresta Cinzaseiva",
+      "Vila Pelicanos"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)107",
+     "name": "Ovo de Dinossauro",
+     "artifact": true,
+     "places": [
+      "Minas",
+      "Montanhas"
+     ],
+     "geodes": null
+    },
+    {
+     "key": "(O)108",
+     "name": "Disco Raro",
+     "artifact": true,
+     "places": [
+      "UndergroundMine"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)109",
+     "name": "Espada Antiga",
+     "artifact": true,
+     "places": [
+      "Floresta Cinzaseiva",
+      "Montanhas"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)110",
+     "name": "Colher Enferrujada",
+     "artifact": true,
+     "places": [
+      "Vila Pelicanos"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)111",
+     "name": "Esporão Enferrujado",
+     "artifact": true,
+     "places": [
+      "Fazenda DiarioTeste"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)112",
+     "name": "Engrenagem Velha",
+     "artifact": true,
+     "places": [
+      "Montanhas"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    },
+    {
+     "key": "(O)113",
+     "name": "Estátua de Galinha",
+     "artifact": true,
+     "places": [
+      "Fazenda DiarioTeste"
+     ],
+     "geodes": [
+      "(O)275"
+     ]
+    }
+   ]
+  },
+  "completed": 24
+ },
+ "bundles": [
+  {
+   "key": "0",
+   "value": 0,
+   "goal": 4,
+   "name": "Plantações de Primavera",
+   "missing": [
+    "Chirívia",
+    "Vagem",
+    "Couve-flor",
+    "Batata"
+   ],
+   "ready": 0,
+   "area": 0,
+   "choices": [
+    {
+     "index": 0,
+     "id": "(O)24",
+     "count": 1,
+     "quality": 0,
+     "name": "Chirívia"
+    },
+    {
+     "index": 1,
+     "id": "(O)188",
+     "count": 1,
+     "quality": 0,
+     "name": "Vagem"
+    },
+    {
+     "index": 2,
+     "id": "(O)190",
+     "count": 1,
+     "quality": 0,
+     "name": "Couve-flor"
+    },
+    {
+     "index": 3,
+     "id": "(O)192",
+     "count": 1,
+     "quality": 0,
+     "name": "Batata"
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "value": 0,
+   "goal": 4,
+   "name": "Plantações de Outono",
+   "missing": [
+    "Milho",
+    "Berinjela",
+    "Abóbora",
+    "Inhame"
+   ],
+   "ready": 0,
+   "area": 0,
+   "choices": [
+    {
+     "index": 0,
+     "id": "(O)270",
+     "count": 1,
+     "quality": 0,
+     "name": "Milho"
+    },
+    {
+     "index": 1,
+     "id": "(O)272",
+     "count": 1,
+     "quality": 0,
+     "name": "Berinjela"
+    },
+    {
+     "index": 2,
+     "id": "(O)276",
+     "count": 1,
+     "quality": 0,
+     "name": "Abóbora"
+    },
+    {
+     "index": 3,
+     "id": "(O)280",
+     "count": 1,
+     "quality": 0,
+     "name": "Inhame"
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "value": 0,
+   "goal": 3,
+   "name": "Plantações de Qualidade",
+   "missing": [
+    "5 × Chirívia ★",
+    "5 × Melão ★",
+    "5 × Abóbora ★",
+    "5 × Milho ★"
+   ],
+   "ready": 0,
+   "area": 0,
+   "choices": [
+    {
+     "index": 0,
+     "id": "(O)24",
+     "count": 5,
+     "quality": 2,
+     "name": "Chirívia"
+    },
+    {
+     "index": 1,
+     "id": "(O)254",
+     "count": 5,
+     "quality": 2,
+     "name": "Melão"
+    },
+    {
+     "index": 2,
+     "id": "(O)276",
+     "count": 5,
+     "quality": 2,
+     "name": "Abóbora"
+    },
+    {
+     "index": 3,
+     "id": "(O)270",
+     "count": 5,
+     "quality": 2,
+     "name": "Milho"
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "value": 0,
+   "goal": 4,
+   "name": "Recursos de Primavera",
+   "missing": [
+    "✓ Raiz-forte",
+    "Narciso",
+    "Alho-poró",
+    "Dente-de-leão"
+   ],
+   "ready": 1,
+   "area": 1,
+   "choices": [
+    {
+     "index": 0,
+     "id": "(O)16",
+     "count": 1,
+     "quality": 0,
+     "name": "Raiz-forte"
+    },
+    {
+     "index": 1,
+     "id": "(O)18",
+     "count": 1,
+     "quality": 0,
+     "name": "Narciso"
+    },
+    {
+     "index": 2,
+     "id": "(O)20",
+     "count": 1,
+     "quality": 0,
+     "name": "Alho-poró"
+    },
+    {
+     "index": 3,
+     "id": "(O)22",
+     "count": 1,
+     "quality": 0,
+     "name": "Dente-de-leão"
+    }
+   ]
+  },
+  {
+   "key": "23",
+   "value": 0,
+   "goal": 1,
+   "name": "2.500 ouros",
+   "missing": [
+    "2500g"
+   ],
+   "ready": 0,
+   "area": 4,
+   "choices": [
+    {
+     "index": 0,
+     "id": "gold",
+     "count": 2500,
+     "quality": 2500,
+     "name": "2500g"
+    }
+   ]
+  },
+  {
+   "key": "34",
+   "value": 0,
+   "goal": 6,
+   "name": "de Tinta",
+   "missing": [
+    "Cogumelo Vermelho",
+    "Ouriço-do-mar",
+    "Girassol",
+    "Pena de Pato",
+    "Água-marinha",
+    "Repolho Roxo"
+   ],
+   "ready": 0,
+   "area": 5,
+   "choices": [
+    {
+     "index": 0,
+     "id": "(O)420",
+     "count": 1,
+     "quality": 0,
+     "name": "Cogumelo Vermelho"
+    },
+    {
+     "index": 1,
+     "id": "(O)397",
+     "count": 1,
+     "quality": 0,
+     "name": "Ouriço-do-mar"
+    },
+    {
+     "index": 2,
+     "id": "(O)421",
+     "count": 1,
+     "quality": 0,
+     "name": "Girassol"
+    },
+    {
+     "index": 3,
+     "id": "(O)444",
+     "count": 1,
+     "quality": 0,
+     "name": "Pena de Pato"
+    },
+    {
+     "index": 4,
+     "id": "(O)62",
+     "count": 1,
+     "quality": 0,
+     "name": "Água-marinha"
+    },
+    {
+     "index": 5,
+     "id": "(O)266",
+     "count": 1,
+     "quality": 0,
+     "name": "Repolho Roxo"
+    }
+   ]
+  }
+ ],
+ "items": [
+  [
+   "(O)275",
+   "Tesouro de Artefato"
+  ],
+  [
+   "(O)535",
+   "Geodo"
+  ],
+  [
+   "(O)536",
+   "Geodo Congelado"
+  ],
+  [
+   "(O)537",
+   "Geodo de Magma"
+  ],
+  [
+   "(O)749",
+   "Omnigeodo"
+  ]
+ ],
+ "today": 180
+}

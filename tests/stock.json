@@ -1,0 +1,160 @@
+{
+  "stock": {
+    "(O)388": [
+      [
+        90,
+        0,
+        0
+      ],
+      [
+        220,
+        0,
+        2
+      ]
+    ],
+    "(O)390": [
+      [
+        100,
+        0,
+        0
+      ]
+    ],
+    "(O)60": [
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "(O)535": [
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "(O)16": [
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "(O)254": [
+      [
+        5,
+        2,
+        2
+      ]
+    ]
+  },
+  "sources": {
+    "2": "Fazenda • Baú (23, 19)"
+  },
+  "stockNames": {
+    "(O)388": "Madeira",
+    "(O)390": "Pedra",
+    "(O)60": "Esmeralda",
+    "(O)535": "Geodo",
+    "(O)16": "Raiz-forte",
+    "(O)254": "Melão"
+  },
+  "blueprints": [
+    {
+      "key": "Coop",
+      "name": "Galinheiro",
+      "builder": "Robin",
+      "cost": 4000,
+      "days": 3,
+      "baseKey": null,
+      "conditional": false,
+      "built": 0,
+      "started": 0,
+      "materials": [
+        {
+          "key": "(O)388",
+          "qty": 300
+        },
+        {
+          "key": "(O)390",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "key": "Barn",
+      "name": "Celeiro",
+      "builder": "Robin",
+      "cost": 6000,
+      "days": 3,
+      "baseKey": null,
+      "conditional": false,
+      "built": 0,
+      "started": 0,
+      "materials": [
+        {
+          "key": "(O)388",
+          "qty": 350
+        },
+        {
+          "key": "(O)390",
+          "qty": 150
+        }
+      ]
+    },
+    {
+      "key": "Silo",
+      "name": "Silo",
+      "builder": "Robin",
+      "cost": 100,
+      "days": 2,
+      "baseKey": null,
+      "conditional": false,
+      "built": 0,
+      "started": 0,
+      "materials": [
+        {
+          "key": "(O)390",
+          "qty": 100
+        },
+        {
+          "key": "(O)330",
+          "qty": 10
+        },
+        {
+          "key": "(O)334",
+          "qty": 5
+        }
+      ]
+    },
+    {
+      "key": "Big Coop",
+      "name": "Galinheiro Grande",
+      "builder": "Robin",
+      "cost": 10000,
+      "days": 2,
+      "baseKey": "Coop",
+      "conditional": false,
+      "built": 0,
+      "started": 0,
+      "materials": [
+        {
+          "key": "(O)388",
+          "qty": 400
+        },
+        {
+          "key": "(O)390",
+          "qty": 150
+        }
+      ]
+    }
+  ],
+  "structures": [],
+  "museum": {
+    "missing": [
+      {
+        "key": "(O)60"
+      }
+    ]
+  }
+}

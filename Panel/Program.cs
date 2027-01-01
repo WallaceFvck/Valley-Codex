@@ -20,10 +20,12 @@ partial class PanelWiki : Form {
     Button star;
     string article, lookup, hotkey="F8";
     bool ready, fatal;
-    string HelpText => $"{hotkey} → {T(3)}     •     Shift + {hotkey} → Wiki     •     Ctrl + L → {T(2)}     •     Esc → {T(9)}";
+    string HelpText => ClientSize.Width<920?$"{hotkey} → {T(3)}    •    Ctrl + L → Wiki    •    Esc → {T(9)}":$"{hotkey} → {T(3)}     •     Shift + {hotkey} → Wiki     •     Ctrl + L → {T(2)}     •     Esc → {T(9)}";
     readonly WebView2 web = new WebView2 {Dock=DockStyle.Fill,DefaultBackgroundColor=Color.FromArgb(255,235,186)};
+    [DllImport("user32.dll",CharSet=CharSet.Unicode)]
+    static extern IntPtr SendMessage(IntPtr window,int message,IntPtr wParam,string text);
     readonly TextBox query = new TextBox {MaxLength=256,Font=new Font("Segoe UI",12),BackColor=Color.FromArgb(255,246,213),BorderStyle=BorderStyle.FixedSingle};
-    readonly Label status = new Label {Dock=DockStyle.Bottom,Height=24,TextAlign=ContentAlignment.MiddleCenter,Text=T(0)+"…"};
+    readonly Label status = new Label {UseCompatibleTextRendering=true,Dock=DockStyle.Bottom,Height=29,TextAlign=ContentAlignment.MiddleCenter,Text=T(0)+"…"};
     static string origin => Origin;
     static string Asset(string name){
         var text=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,name))
@@ -33,7 +35,19 @@ partial class PanelWiki : Form {
     }
     internal static bool WikiHost(Uri u)=>u.Host=="stardewvalleywiki.com" || u.Host.EndsWith(".stardewvalleywiki.com",StringComparison.Ordinal);
     static bool Allowed(string url)=>url=="about:blank" || (Uri.TryCreate(url,UriKind.Absolute,out var uri) && uri.Scheme=="https" && WikiHost(uri) && uri.UserInfo.Length==0 && uri.IsDefaultPort);
-    string home=Asset("home.html");
+    string home=Asset("home.html").Replace("</style>",Asset("perfection.css")+Asset("diary.css")+Asset("overview.css")+Asset("agriculture.css")+Asset("stockroom.css")+Asset("operations.css")+Asset("advisor.css")+Asset("shell.css")+"</style>")
+        .Replace("</html>","<script>"+Asset("perfection.js")+Asset("planner.js")+Asset("projects.js")+Asset("farmPlans.js")+Asset("stockroom.js")+Asset("operations.js")+Asset("agriculture.js")+Asset("overview.js")+Asset("advisor.js")+Asset("navigation.js")+Asset("diary.js")+"</script></html>");
+    string progress="null";
+    string saleTarget="";
+    void RefreshProgress(){
+        var core=web.CoreWebView2;
+        if(core?.Source=="about:blank"){
+            _=core.ExecuteScriptAsync(Local("window.updatePerfection("+progress+");window.updateDiary("+diary+",'"+session+"',"+(lastState==null?"null":"JSON.parse("+Decode(lastState)+")")+");"+(saleTarget=="@morning"?"window.openAdvisor(0);":saleTarget.Length>0?"window.openStock("+Decode(saleTarget)+");":openDiary?"window.openDiary();":"")));
+            openDiary=false;saleTarget="";
+            ApplyReview();
+            ApplyLocal();
+        }
+    }
     Keys key=Keys.F6;
     readonly ToolTip tips=new ToolTip(); readonly System.Drawing.Text.PrivateFontCollection fonts=new System.Drawing.Text.PrivateFontCollection(); bool test;
     void Go(string path) {if(web.CoreWebView2!=null) web.CoreWebView2.Navigate(origin+path);}
@@ -98,12 +112,21 @@ partial class PanelWiki : Form {
         if(query.Text.Length==0){query.Focus();status.Text=T(4);return;}
         Go("mediawiki/index.php?title=Special:Search&search="+Uri.EscapeDataString(query.Text.Trim()));
     }
-    void Home(){if(web.CoreWebView2!=null) web.NavigateToString(home.Replace("<!--shelf-->",guide.Shelf()));}
+    void Home(){if(web.CoreWebView2!=null) web.NavigateToString(home.Replace("HOME_TOKEN",homeId).Replace("ASK_BINDING",System.Web.HttpUtility.JavaScriptStringEncode(hotkey)).Replace("<!--shelf-->",guide.Shelf()));}
+    async void NavigateStep(bool forward){
+        var core=web.CoreWebView2;
+        if(core==null)return;
+        try{
+            if(core.Source=="about:blank" && await core.ExecuteScriptAsync("window.codexStep?.("+(forward?"true":"false")+")")=="true")return;
+            if(forward){if(core.CanGoForward)core.GoForward();}
+            else if(core.CanGoBack)core.GoBack();
+        }catch(Exception ex) when(ex is InvalidOperationException || ex is COMException){Debug.WriteLine(ex);}
+    }
     bool Shortcut(Keys k) {
         if(k==Keys.Escape || (k==key && k>=Keys.F1 && k<=Keys.F24)) {BeginInvoke(new Action(Close));return true;}
         if(k==(Keys.Control|Keys.D)){ToggleStar();return true;}
-        if(k==(Keys.Alt|Keys.Left)){if(web.CanGoBack)web.GoBack();return true;}
-        if(k==(Keys.Alt|Keys.Right)){if(web.CanGoForward)web.GoForward();return true;}
+        if(k==(Keys.Alt|Keys.Left)){NavigateStep(false);return true;}
+        if(k==(Keys.Alt|Keys.Right)){NavigateStep(true);return true;}
         if(k==Keys.F5 && web.CoreWebView2!=null){web.Reload();return true;}
         if(k==(Keys.Control|Keys.L)){query.Focus();query.SelectAll();return true;}
         return false;
@@ -111,6 +134,8 @@ partial class PanelWiki : Form {
     protected override bool ProcessCmdKey(ref Message msg, Keys k)=>Shortcut(k)||base.ProcessCmdKey(ref msg,k);
     PanelWiki(bool testing){
         test=testing;
+
+        var localFont=Path.Combine(folder,"ValeLocal.ttf");
         if(test) folder=Path.Combine(Path.GetTempPath(),"CodexCheck-"+Process.GetCurrentProcess().Id);
         guide=new Guide(folder,Code=="pt" ? topics : string.Join("|",Enumerable.Range(12,10).Select(T)));
         VisibleChanged+=(_,__)=>SetWikiMemory();
@@ -124,68 +149,95 @@ partial class PanelWiki : Form {
         Font=new Font("Segoe UI",10,FontStyle.Bold);
         string faceCss="";
         var bundled=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Jersey10-Regular.ttf");
-        foreach(var file in new[]{Path.Combine(folder,"ValeLocal.ttf"),bundled}){
+        var compatible=Path.Combine(Path.GetDirectoryName(localFont),"ValeLocal-Windows.ttf");
+        if(!File.Exists(localFont)||File.GetLastWriteTimeUtc(compatible)<File.GetLastWriteTimeUtc(localFont))compatible=null;
+        foreach(var file in new[]{localFont,compatible,bundled}){
             if(!File.Exists(file))continue;
             try{
+                // The native search field uses GDI. Skip faces it can't load, even if WebView accepts them.
+                if(AddFontResourceEx(file,16,IntPtr.Zero)==0)continue;
                 fonts.AddFontFile(file);
                 var data=Convert.ToBase64String(File.ReadAllBytes(file));
                 faceCss="@font-face{font-family:ValeLocal;src:url(data:font/ttf;base64,"+data+") format('truetype');font-display:block}";
-                if(AddFontResourceEx(file,16,IntPtr.Zero)>0){
-                    Font=new Font(fonts.Families[0],file==bundled?20:16,FontStyle.Regular,GraphicsUnit.Pixel);
-                    query.Font=new Font(fonts.Families[0],file==bundled?22:19,FontStyle.Regular,GraphicsUnit.Pixel);
-                }
+                var family=fonts.Families.First();
+                Font=new Font(family,20,FontStyle.Regular,GraphicsUnit.Pixel);
+                status.Font=new Font(family,18,FontStyle.Regular,GraphicsUnit.Pixel);
+                query.Font=new Font(family,20,FontStyle.Regular,GraphicsUnit.Pixel);
+                query.ForeColor=Color.FromArgb(99,46,26);
+                status.ForeColor=Color.FromArgb(255,235,185);
                 break;
             }catch(Exception e) when(e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is ExternalException){
                 Debug.WriteLine(e.Message);
             }
         }
-        var bar=new TableLayoutPanel{Dock=DockStyle.Top,Height=49,ColumnCount=9,RowCount=1,BackColor=Color.FromArgb(177,85,36),Padding=new Padding(4)};
+        var bar=new TableLayoutPanel{Name="toolbar",Dock=DockStyle.Top,Height=54,ColumnCount=9,RowCount=1,BackColor=Color.FromArgb(177,85,36),Padding=new Padding(4)};
         foreach(int w in new[]{44,44,100,0,98,66,44,360,44}) bar.ColumnStyles.Add(new ColumnStyle(w==0?SizeType.Percent:SizeType.Absolute,w==0?100:w));
         Button Button(string text,Action click){
-            var b=new Button{Text=text,Dock=DockStyle.Fill,FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(255,202,108),ForeColor=BackColor,Cursor=Cursors.Hand};
+            var b=new Button{UseCompatibleTextRendering=true,Font=Font,Text=text,Dock=DockStyle.Fill,FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(255,202,108),ForeColor=BackColor,Cursor=Cursors.Hand};
             b.FlatAppearance.BorderSize=2;
             b.Click+=(_,e)=>click();
             bar.Controls.Add(b);return b;
         }
-        Button("◀",()=>{if(web.CanGoBack)web.GoBack();});
-        Button("▶",()=>{if(web.CanGoForward)web.GoForward();});
-        Button(T(1),Home);
+        tips.SetToolTip(Button("◀",()=>{NavigateStep(false);}),Code=="pt"?"Página anterior":"Previous page");
+        tips.SetToolTip(Button("▶",()=>{NavigateStep(true);}),Code=="pt"?"Próxima página":"Next page");
+        Button(T(1),()=>{
+            if(web.CoreWebView2?.Source=="about:blank"&&diary!="null")
+                _=web.CoreWebView2.ExecuteScriptAsync(Local("window.codexHome()"));
+            else Home();
+        });
         query.Dock=DockStyle.Fill;
-        query.Margin=new Padding(5,6,5,0);
+        query.Margin=new Padding(6,8,6,0);
+        query.AccessibleName=T(2)+" • Wiki";
+        query.HandleCreated+=(_,__)=>SendMessage(query.Handle,0x1501,new IntPtr(1),Code=="pt"?"Pesquisar na Wiki…":"Search the Wiki…");
         query.KeyDown+=(_,e)=>{if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true;Search();}};
-        bar.Controls.Add(query);
+        tips.SetToolTip(query,T(2)+" • Wiki (Ctrl + L)");bar.Controls.Add(query);
         Button(T(2),Search);
-        Button("Wiki",()=>Go(""));
+        tips.SetToolTip(Button("Wiki",()=>Go("")),Code=="pt"?"Abrir a página inicial da wiki":"Open the wiki homepage");
         star=Button("☆",ToggleStar);
         star.Font=new Font("Segoe UI Symbol",15);
         UpdateStar();
-        var title=new Label{Text=T(3),Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleCenter,BackColor=Color.FromArgb(137,65,30)};
+        var title=new Button{UseCompatibleTextRendering=true,Font=Font,Text=T(3),Dock=DockStyle.Fill,FlatStyle=FlatStyle.Flat,TextAlign=ContentAlignment.MiddleCenter,BackColor=Color.FromArgb(137,65,30),ForeColor=Color.FromArgb(255,240,190),Margin=new Padding(1)};
+        title.FlatAppearance.BorderColor=Color.FromArgb(89,42,21);
+        title.FlatAppearance.BorderSize=2;
         using(var logo=Image.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"icon.png")))
             title.Image=new Bitmap(logo,36,36);
+        using(var png=new MemoryStream()){
+            title.Image.Save(png,System.Drawing.Imaging.ImageFormat.Png);
+            owlIcon="data:image/png;base64,"+Convert.ToBase64String(png.ToArray());
+            home=home.Replace("OWL_ICON",owlIcon);
+        }
         title.ImageAlign=ContentAlignment.MiddleLeft;
-        title.Padding=new Padding(38,0,0,0);
+        title.Padding=new Padding(2,0,0,0);
         bar.Controls.Add(title);
         title.Cursor=Cursors.Hand;
-        tips.SetToolTip(title,T(3)+" ↻");
-        title.Click+=(_,__)=>{
-            if(ai.CoreWebView2==null)return;
-            if(aiFailed)ai.CoreWebView2.Navigate("https://www.google.com/search?udm=50&hl="+Google);
-            else {
-                ai.Focus();
-                _=ai.CoreWebView2.ExecuteScriptAsync("[...document.querySelectorAll('textarea')].find(t=>t.offsetWidth && !t.disabled)?.focus()");
-            }
-        };
-        Resize+=(_,__)=>{ai.Width=Math.Max(290,Math.Min(530,ClientSize.Width/3));bar.ColumnStyles[7].Width=ai.Width-46;};
+        bool expanded=false;
+        void LayoutOwl(){
+            int width=Math.Max(290,Math.Min(530,ClientSize.Width/3));
+            nest.Width=expanded?width:0;
+            bool compact=ClientSize.Width<880;
+            bar.ColumnStyles[7].Width=compact?151:220;
+            bar.ColumnStyles[2].Width=compact?90:100;
+            bar.ColumnStyles[4].Width=104;
+            title.Text="    "+(compact?(Code=="pt"?"Coruja":"Owl"):T(3))+(expanded?"  −":"  +");
+            tips.SetToolTip(title,expanded?(Code=="pt"?"Recolher coruja":"Collapse Owl"):(Code=="pt"?"Expandir coruja":"Expand Owl"));
+        }
+        showOwl=value=>{expanded=value;LayoutOwl();};
+        title.Click+=(_,__)=>showOwl(!expanded);
+        Resize+=(_,__)=>LayoutOwl();
         Button("✕",Close);
         query.AutoCompleteMode=AutoCompleteMode.Suggest;
         query.AutoCompleteSource=AutoCompleteSource.CustomSource;
         foreach(var item in guide.Suggestions)query.AutoCompleteCustomSource.Add(item);
-        Controls.Add(web);Controls.Add(new Panel{Dock=DockStyle.Right,Width=5});Controls.Add(ai);Controls.Add(bar);Controls.Add(status);
+        ai.TabStop=false;ai.Dock=DockStyle.None;ai.Bounds=new Rectangle(-560,0,530,750);
+        Controls.Add(ai);nest.Controls.Add(chat);
+        Controls.Add(web);Controls.Add(nest);Controls.Add(bar);Controls.Add(status);
+        LayoutOwl();
         Shown+=async (_,e)=>{
             try{
                 var env=await CoreWebView2Environment.CreateAsync(null,Path.Combine(folder,"WebView"));
                 await web.EnsureCoreWebView2Async(env);
                 var core=web.CoreWebView2;
+                core.WebMessageReceived+=DiaryMessage;
                 core.Settings.AreDevToolsEnabled=false;
                 core.Settings.AreDefaultContextMenusEnabled=false;
                 core.DownloadStarting+=(_,a)=>a.Cancel=true;
@@ -263,19 +315,23 @@ partial class PanelWiki : Form {
                     UpdateStar();
                     if(!a.IsSuccess)status.Text="⚠ Wiki • F5 ↻";
                     else if(status.Text=="…")status.Text=HelpText;
+                    RefreshProgress();
                     if(test)await RunChecks();
                 };
                 ready=true;
                 SetWikiMemory();
                 OpenTarget();
                 query.Focus();
-                await StartAI(env,faceCss);
+                await CreateChat(env,faceCss);
+                startAi=()=>StartAI(env,faceCss);
+                if(onlineRequested)EnsureOnline();
+                ShowDraft();
             } catch(Exception ex){
                 fatal=true;
                 Environment.ExitCode=1;
                 status.Text="⚠ "+T(0)+" • Esc";
                 Debug.WriteLine(ex);
-                if(test)Close();
+                if(test){File.WriteAllText("check.txt",ex.ToString());Close();}
             }
         };
     }
@@ -291,6 +347,20 @@ partial class PanelWiki : Form {
         if(foreground!=Handle && foreground!=gameWindow && !ContainsFocus)TopMost=false;
     }
 
+    Func<System.Threading.Tasks.Task> startAi;
+    bool onlineRequested;
+    string draft;
+    void ShowDraft(){
+        if(!chatReady||string.IsNullOrEmpty(draft))return;
+        Chat("compose("+Decode(draft)+")");draft=null;
+    }
+    void EnsureOnline(){
+        onlineRequested=true;
+        var launch=startAi;
+        if(launch==null)return;
+        startAi=null;
+        _=launch();
+    }
     async System.Threading.Tasks.Task StartAI(CoreWebView2Environment env,string faceCss){
         try{
                 var options=env.CreateCoreWebView2ControllerOptions();
@@ -322,12 +392,12 @@ partial class PanelWiki : Form {
                     aiFailed=!a.IsSuccess;
                     if(aiFailed){
                         status.Text="⚠ "+T(3)+" ↻";
-                        pending=null;
+                        FailOwl();
                     }
                 };
         }catch(Exception ex){
             Debug.WriteLine(ex);
-            pending=null;
+            FailOwl();
             status.Text="⚠ "+T(3)+" • Wiki ✓";
         }
     }
@@ -337,27 +407,46 @@ partial class PanelWiki : Form {
     int attempts;
     void Receive(string pid){
         using var map=System.IO.MemoryMappedFiles.MemoryMappedFile.OpenExisting("CodexAsk-"+pid,System.IO.MemoryMappedFiles.MemoryMappedFileRights.Read);
-        using var reader=new BinaryReader(map.CreateViewStream(0,4096,System.IO.MemoryMappedFiles.MemoryMappedFileAccess.Read));
+        using var reader=new BinaryReader(map.CreateViewStream(0,0,System.IO.MemoryMappedFiles.MemoryMappedFileAccess.Read));
         requestId++;
-        pending=reader.ReadString();
+        draft=reader.ReadString();pending="";
         string target=reader.ReadString();
         bool wikiOnly=reader.ReadBoolean();
         key=(Keys)reader.ReadInt32();
         hotkey=reader.ReadString();
+        var snapshot=reader.ReadString();
+        progress=snapshot.Length==0 ? "null" : snapshot;
+        processId=pid;
+        session=reader.ReadString();
+        string data=reader.ReadString();
+        diary=data.Length==0?"null":data;
+        lastState=null;
+        openDiary=reader.ReadBoolean();
+        saleTarget=reader.ReadString();
+        if(draft.Length>0){
+            planning=false;replies.Stop();queuedReview=null;
+        }else if(awaitingReply){
+            replies.Start();
+        }
+        if(draft.Length>0){showOwl(true);ShowDraft();}
+        if((openDiary || saleTarget.Length>0) && ready && web.CoreWebView2.Source!="about:blank")Home();
+        else RefreshProgress();
         if(target.Length>0)query.Text=target;
         if(wikiOnly){
             lookup=target;
             if(ready)OpenTarget();
         }
-        if(pending.Length>0)status.Text=T(3)+" → "+target+"…";
+        if(draft?.Length>0)status.Text=T(3)+" → "+target;
         else if(ready && !wikiOnly)status.Text=HelpText;
         attempts=0;
     }
     async void Deliver(){
         if(busy || !Visible || string.IsNullOrEmpty(pending))return;
-        if(++attempts>100){
-            status.Text="⚠ "+T(3)+" ↻ "+hotkey+".";
-            pending=null;return;
+        if(++attempts>125){FailOwl();return;}
+        if(!chatReady)return;
+        if(shownRequest!=requestId){
+            shownRequest=requestId;
+            Chat("begin("+Decode(pending)+","+(planning?"true":"false")+")");
         }
         if(ai.CoreWebView2==null)return;
         busy=true;
@@ -368,13 +457,12 @@ partial class PanelWiki : Form {
             string result=await ai.CoreWebView2.ExecuteScriptAsync("window.codexAsk?.('"+encoded+"')");
             if(id!=requestId || pending!=question)return;
             if(result=="true"){
-                pending=null;
-                status.Text=T(3)+" • Esc → "+T(9);
+                pending=null;checks=0;awaitingReply=true;replies.Start();
+                status.Text=T(3)+"…";
             } else if(result=="false"){
-                pending=null;
-                status.Text=T(3)+" • ✎ → ↵";
+                FailOwl();
             }
-        }catch(Exception){if(id!=requestId)return;pending=null;status.Text="⚠ "+T(3)+" ↻ "+hotkey+".";}
+        }catch(Exception){if(id!=requestId)return;FailOwl();}
         finally{busy=false;}
     }
     [STAThread] static void Main(string[] args){
@@ -401,11 +489,14 @@ partial class PanelWiki : Form {
             System.Threading.EventWaitHandle Signal(string name)=>System.Threading.EventWaitHandle.OpenExisting("CodexWiki-"+args[1]+name);
             var reopen=Signal("show");var hidden=Signal("hidden");var dismiss=Signal("hide");
             f.Receive(args[1]);
+            f.startDelivery=()=>timer.Start();
             f.Deactivate+=(_,__)=>{if(f.TopMost)f.TopMost=false;};
             f.FormClosing+=(_,e)=>{
                 if(e.CloseReason!=CloseReason.UserClosing || f.fatal)return;
                 e.Cancel=true;
                 timer.Stop();
+                f.replies.Stop();
+                if(!string.IsNullOrEmpty(f.pending))f.FailOwl();
                 f.pending=null;
                 f.TopMost=false;
                 if(f.ContainsFocus || GetForegroundWindow()==f.Handle)SetForegroundWindow(gameWindow);
@@ -421,6 +512,10 @@ partial class PanelWiki : Form {
                 else f.Deliver();
             };
             f.Shown+=(_,__)=> {
+                var saved=Signal("saved");
+                System.Threading.ThreadPool.RegisterWaitForSingleObject(saved,(_,__)=>Post(f.ReadSaveResult),null,-1,false);
+                var updated=System.Threading.EventWaitHandle.OpenExisting("CodexWiki-"+args[1]+"updated");
+                System.Threading.ThreadPool.RegisterWaitForSingleObject(updated,(_,__)=>Post(f.ReadLive),null,-1,false);
                 openWait=System.Threading.ThreadPool.RegisterWaitForSingleObject(reopen,(_,__)=>Post(()=>{
                     if(f.IsDisposed)return;
                     if(f.Visible){f.Present(gameWindow);return;}

@@ -1,0 +1,21 @@
+#diary .stock-tabs{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#diary .stock-panel h2{font-size:29px;margin:10px 0}
+#diary .stock-panel .sub{margin:10px 0}
+#diary .stock-panel .ag-status{margin:9px 0}
+#diary .stock-line,#diary .stock-claim{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left}
+#diary .stock-line{padding:8px 12px;box-shadow:none;border:0;border-bottom:1px dashed #c59553;background:#fff9dd}
+#diary .stock-line span{color:#3c6433;flex-shrink:0}
+#diary .stock-line strong,#diary .stock-grade strong,#diary .stock-claim strong{font-size:23px;font-weight:400}
+#diary .stock-line div div,#diary .stock-grade div,#diary .stock-claim div div{font-size:19px;color:#814926}
+#diary .stock-grade,#diary .stock-claim{background:#ffebba;padding:8px 12px;border-bottom:1px solid #daa565}
+#diary .stock-grade .meter{margin:6px 0}
+#diary .stock-form{display:grid;grid-template-columns:1fr 1.3fr 2fr auto;gap:10px;align-items:end;margin:12px 0}
+#diary .stock-form label{margin:0}
+#diary .stock-more{margin:10px 0}
+#diary .stock-answer div:last-child{font-size:19px}
+@media(max-width:650px){
+ #diary .stock-tabs button{padding:6px 0;font-size:19px}
+ #diary .stock-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #diary .stock-line{flex-wrap:wrap}
+ #diary .stock-panel .ag-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -1,0 +1,35 @@
+#diary .ag-tabs,#diary .ag-stats,#diary .ag-controls,#diary .ag-form,#diary .ag-row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#diary .ag-tabs button{background:#edac59;font-size:24px}
+#diary .ag-tabs [aria-pressed=true]{background:#40643e;color:#fff4c9;border-color:#32532c;box-shadow:inset 0 3px #779655,0 3px #31522e}
+#diary .ag-panel{background:#fff1c7;border:2px solid #a85b2b;margin-top:14px;padding:14px}
+#diary .ag-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#diary .ag-stat{text-align:center;background:#ffde93;padding:7px 2px}
+#diary .ag-stat strong{display:block;font-weight:400;color:#3c6333;font-size:32px}
+#diary .ag-stat:last-child strong{color:#9c371c}
+#diary .ag-controls,#diary .ag-form{margin:6px 0;align-items:end}
+#diary .ag-form label{margin:0}
+#diary .ag-form label[hidden]{display:none}
+#diary .ag-list{margin-top:10px}
+#diary .ag-row{grid-template-columns:1fr 1.2fr auto;align-items:center;border-top:1px dashed #c48b4a;border-left:5px solid #a97b43;padding:9px;background:#fff8da}
+#diary .ag-row.ready{border-left-color:#4c813a}
+#diary .ag-row.dry{border-left-color:#4483a2}
+#diary .ag-row:is(.lost,.urgent,.tight){background:#ffe0a4;border-left-color:#b54221}
+#diary .ag-row strong,#diary .ag-status strong{font-size:24px;font-weight:400}
+#diary .ag-row:is(.lost,.urgent,.tight) .ag-time strong{color:#95351b}
+#diary .ag-buttons{display:flex;flex-wrap:wrap;gap:7px;justify-content:end}
+#diary .ag-buttons button{font-size:19px;padding:4px 7px}
+#diary .ag-time div,#diary .ag-plant div{font-size:18px;color:#805032}
+#diary .ag-status,#diary .ag-cost{padding:10px 14px;line-height:1.2}
+#diary .ag-status{background:#40643e;color:#fff5c9;margin-top:14px}
+#diary .ag-status.blocked{background:#924326}
+#diary .ag-cost{background:#ffdf98}
+#diary .ag-review{margin:13px 0 7px}
+@media(max-width:650px){
+ #diary .ag-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #diary .ag-buttons{grid-column:1/-1}
+ #diary .ag-form{grid-template-columns:minmax(0,1fr)}
+ #diary .ag-panel{padding:8px}
+ #diary .ag-stat{font-size:18px}
+ #diary .ag-tabs button{font-size:21px;padding:6px 2px}
+}
+@media(max-width:430px){#diary .ag-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

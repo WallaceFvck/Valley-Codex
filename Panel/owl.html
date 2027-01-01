@@ -1,0 +1,92 @@
+<!doctype html><html lang="{{lang}}"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{display:flex;flex-direction:column;height:100vh;margin:0;color:#632e1a;background:linear-gradient(#fff1c5,#ffdf98);border:4px solid #873c1c;box-shadow:inset 0 0 0 4px #f2a443;font:22px ValeLocal,Segoe UI;padding:10px;gap:10px}
+main{flex:1;overflow:auto;scrollbar-color:#bd652a #ffdf98;overflow-wrap:anywhere}
+article,aside{white-space:pre-wrap;padding:9px 12px;line-height:1.15;margin:6px 4px 14px;background:#fff6d7;border:2px solid #b4642e;box-shadow:0 3px #cc7e36}
+aside{margin-left:12%;background:#e9efac;border-color:#648140;box-shadow:0 3px #829351}
+img{image-rendering:pixelated}
+h1{font:28px ValeLocal,Segoe UI;margin:0;color:#fff3cd}
+header{display:flex;align-items:center;gap:8px;background:#40643e;border:2px solid #93471f;padding:7px 10px;box-shadow:inset 0 3px #789452}
+header img{width:40px}
+#intro{padding:6px 3px;text-align:left}
+#intro button{width:100%;margin:5px 0;text-align:left;background:#fff2c8;padding:8px 10px}
+#intro button:hover{background:#fffadf}
+#hint:empty{display:none}
+label{display:flex;gap:6px;align-items:center;font-size:20px;cursor:pointer}
+input{accent-color:#40643e;width:17px;height:17px}
+:focus-visible{outline:3px solid #246757;outline-offset:1px}
+footer{background:#ffe1a0;border-block:1px solid #cc8548;padding:6px}
+
+form{display:flex;align-items:stretch;gap:6px}textarea,button{font:inherit;min-width:0;border:2px solid #9c4922;color:inherit;background:#fff7d9;padding:6px}
+textarea{flex:1;resize:none}button{cursor:pointer;box-shadow:0 2px #ba6b32;margin:3px}
+button:hover{background:#faffbf;border-color:#527330}form button{background:#40643e;color:#ffffdb;box-shadow:inset 0 3px #84ad50;border-color:#374e1c}form button:hover{color:#385a28}
+button:disabled{opacity:.6;cursor:wait}
+footer{font-size:18px;text-align:center;color:#824622}#hint{padding:4px 8px;color:#814318}
+</style>
+<header><img src="OWL_ICON" alt=""><h1>{{11}}</h1></header><main><div id="intro"></div></main>
+<div id="hint" role="status"></div>
+<form><textarea rows="2" maxlength="1800"></textarea><button>➤</button></form>
+<label><input id="online" type="checkbox"> Coruja online</label><footer></footer>
+<script>
+const pt=document.documentElement.lang.startsWith('pt'),t=(a,b)=>pt?a:b;
+const feed=document.querySelector('main'),hint=document.querySelector('#hint'),text=document.querySelector('textarea'),send=document.querySelector('form button');
+let current,last,plan,mode;
+const post=m=>window.chrome.webview.postMessage(m);
+function node(tag,msg,parent=feed){const n=document.createElement(tag);n.textContent=msg;parent.append(n);return n}
+function scrub(s){return s.replace(/(?:google\s*(?:ai\s*mode|ai|ia)?|modo ia|ai mode|\bgemini\b)/ig,'{{3}}').replace(/VC-(?:BEGIN|END)/gi,'').trim()}
+const intro=document.querySelector('#intro');
+function reset(){feed.replaceChildren(intro);hint.textContent='';text.value='';current=last=mode=null;send.disabled=false}
+function compose(msg){text.value=msg;text.focus();send.disabled=false;hint.textContent=t('Revise antes de enviar.','Review before sending.')}
+function begin(msg,isPlan,local=false){
+ mode=local?"local":isPlan?"plan":"ask";
+ document.querySelector('#intro')?.remove();last=msg;plan=isPlan;
+ node('aside',isPlan?t('Planejar minhas tarefas','Plan my tasks'):scrub(msg));
+ current=node('article',t('Consultando o Vale…','Looking around the valley…'));
+ send.disabled=true;hint.textContent='';feed.scrollTop=feed.scrollHeight;
+}
+function answer(data){
+ if(!current)return;
+ const msg=scrub(data.text).replace(/^\s*(\d+)\s*\|\s*/gm,(_,d)=>'• '+(+d===0?t('Hoje','Today'):+d===1?t('Amanhã','Tomorrow'):t('Daqui a ','In ')+d+t(' dias',' days'))+' · ');
+ current.textContent=msg;
+ const controls=node('div','',current);controls.style.marginTop='10px';
+ for(const [label,link] of data.links||[]){
+  const button=node('button',scrub(label),controls);button.onclick=()=>post('wiki|'+link);
+ }
+ send.disabled=false;
+ if(data.local){
+  if(data.target){
+   const {caption,view,term}=data.target;
+   node('button',t('Abrir ','Open ')+caption,controls).onclick=()=>post('view|'+view+'|'+term);
+  }
+  feed.scrollTop=current.offsetTop-12;return;
+ }
+ const review=node('button',t('Revisar como tarefas','Review as tasks'),controls);
+ review.onclick=()=>post('review|'+scrub(data.text).slice(0,4000));
+ if(controls.children.length>1)review.style.display='block';
+ feed.scrollTop=current.offsetTop-12;
+}
+function retryMessage(){return mode+'|'+last}
+function failed(){
+ if(current)current.textContent=t('A coruja não conseguiu responder. Tente de novo ou use o plano local no Diário.','No reply yet. The local diary is available.');
+ send.disabled=false;hint.replaceChildren();
+ if(last&&mode){
+  const retry=node('button',mode==='local'?t('Tentar sem internet','Retry offline'):t('Tentar online novamente','Retry online'),hint);
+  const retryRequest=retryMessage();
+  retry.onclick=()=>{retry.disabled=true;send.disabled=true;post(retryRequest)};
+ }
+}
+text.placeholder=t('Pergunte à coruja…','Ask the Owl…');
+send.textContent=t('Enviar','Send');
+send.title=send.ariaLabel=t('Enviar (Enter)','Send (Enter)');
+text.ariaLabel=text.placeholder;
+node('div',t('Escolha uma pergunta ou escreva a sua. Pressione Enter para enviar.','Pick a question or write your own. Press Enter to send.'),intro).style.marginBottom='12px';
+const online=document.querySelector('#online');
+online.parentNode.lastChild.textContent=t(' Usar a Coruja online desta vez',' Use Online Owl this time');
+online.onchange=()=>document.querySelector('footer').textContent=online.checked?t('Ao enviar, você compartilha a pergunta com um serviço externo.','Sending shares your question with an external service.'):t('A resposta usa os dados da fazenda, sem internet.','Answers use your farm data offline.');
+online.onchange();
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(!send.disabled&&text.value.trim()){post((online.checked?'ask|':'local|')+text.value.trim());text.value='';online.checked=false;online.onchange()}};
+text.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();text.form.requestSubmit()}};
+for(const q of [t('Como aumentar a amizade?','How can I improve friendships?'),t('Como preparar uma ida às minas?','How do I prepare for the mines?')]){
+ node('button',q,document.querySelector('#intro')).onclick=()=>{text.value=q;text.focus()};
+}
+</script></html>

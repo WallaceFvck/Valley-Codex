@@ -1,0 +1,440 @@
+{
+  "operations": {
+    "animals": [
+      {
+        "name": "Luna",
+        "type": "Vaca branca",
+        "place": "Celeiro (40, 12)",
+        "home": "Celeiro (40, 12)",
+        "baby": false,
+        "pet": false,
+        "auto": false,
+        "fullness": 0,
+        "friendship": 760,
+        "happiness": 255,
+        "produce": "Leite",
+        "tool": "Milk Pail"
+      },
+      {
+        "name": "Flor",
+        "type": "Vaca branca",
+        "place": "Celeiro (40, 12)",
+        "home": "Celeiro (40, 12)",
+        "baby": false,
+        "pet": true,
+        "auto": false,
+        "fullness": 255,
+        "friendship": 1000,
+        "happiness": 255,
+        "produce": null,
+        "tool": "Milk Pail"
+      }
+    ],
+    "rooms": [
+      {
+        "place": "Celeiro (40, 12)",
+        "heater": true,
+        "feed": 1,
+        "loose": 0,
+        "grabbed": 0,
+        "count": 2,
+        "capacity": 4
+      }
+    ],
+    "trough": 1,
+    "hay": 2,
+    "capacity": 240,
+    "machines": [
+      {
+        "place": "Fazenda",
+        "x": 19,
+        "y": 20,
+        "name": "Jarra de Conserva",
+        "state": "ready",
+        "product": "Geléia",
+        "qty": 1,
+        "minutes": 0,
+        "cask": false,
+        "value": 160
+      },
+      {
+        "place": "Fazenda",
+        "x": 20,
+        "y": 20,
+        "name": "Barril",
+        "state": "busy",
+        "product": "Vinho",
+        "qty": 1,
+        "minutes": 80,
+        "cask": false,
+        "value": 0
+      },
+      {
+        "place": "Fazenda",
+        "x": 21,
+        "y": 20,
+        "name": "Barril",
+        "state": "idle",
+        "product": null,
+        "qty": 0,
+        "minutes": 0,
+        "cask": false,
+        "value": 0
+      }
+    ],
+    "accounts": [
+      {
+        "day": 0,
+        "opening": 500,
+        "balance": 4740,
+        "income": 4590,
+        "spent": 350,
+        "closed": true
+      },
+      {
+        "day": 1,
+        "opening": 4740,
+        "balance": 5040,
+        "income": 500,
+        "spent": 200,
+        "closed": false
+      }
+    ],
+    "bin": [
+      {
+        "name": "Melão",
+        "qty": 2,
+        "value": 500
+      }
+    ]
+  },
+  "goals": {
+    "stock": {
+      "(O)388": [
+        [
+          90,
+          0,
+          0
+        ],
+        [
+          220,
+          0,
+          2
+        ]
+      ],
+      "(O)390": [
+        [
+          100,
+          0,
+          0
+        ]
+      ],
+      "(O)60": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "(O)535": [
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "(O)16": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "(O)254": [
+        [
+          5,
+          2,
+          2
+        ],
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)184": [
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)186": [
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)174": [
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)180": [
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)24": [
+        [
+          5,
+          0,
+          2
+        ]
+      ],
+      "(O)258": [
+        [
+          5,
+          0,
+          2
+        ]
+      ]
+    },
+    "prices": [
+      {
+        "key": "(O)388",
+        "quality": 0,
+        "name": "Madeira",
+        "price": 2,
+        "options": []
+      },
+      {
+        "key": "(O)390",
+        "quality": 0,
+        "name": "Pedra",
+        "price": 2,
+        "options": []
+      },
+      {
+        "key": "(O)60",
+        "quality": 0,
+        "name": "Esmeralda",
+        "price": 250,
+        "options": []
+      },
+      {
+        "key": "(O)535",
+        "quality": 0,
+        "name": "Geodo",
+        "price": 50,
+        "options": []
+      },
+      {
+        "key": "(O)16",
+        "quality": 0,
+        "name": "Raiz-forte",
+        "price": 50,
+        "options": []
+      },
+      {
+        "key": "(O)254",
+        "quality": 2,
+        "name": "Melão",
+        "price": 375,
+        "options": [
+          {
+            "machine": "Barril",
+            "product": "Vinho de Melão",
+            "minutes": 10000,
+            "price": 750
+          },
+          {
+            "machine": "Jarra de Conserva",
+            "product": "Geléia de Melão",
+            "minutes": 4000,
+            "price": 550
+          }
+        ]
+      },
+      {
+        "key": "(O)184",
+        "quality": 0,
+        "name": "Leite",
+        "price": 125,
+        "options": [
+          {
+            "machine": "Prensa de Queijo",
+            "product": "Queijo",
+            "minutes": 200,
+            "price": 230
+          }
+        ]
+      },
+      {
+        "key": "(O)186",
+        "quality": 0,
+        "name": "Leite Grande",
+        "price": 190,
+        "options": [
+          {
+            "machine": "Prensa de Queijo",
+            "product": "Queijo",
+            "minutes": 200,
+            "price": 345
+          }
+        ]
+      },
+      {
+        "key": "(O)174",
+        "quality": 0,
+        "name": "Ovo Grande",
+        "price": 95,
+        "options": [
+          {
+            "machine": "Máquina de Maionese",
+            "product": "Maionese",
+            "minutes": 180,
+            "price": 285
+          }
+        ]
+      },
+      {
+        "key": "(O)180",
+        "quality": 0,
+        "name": "Ovo",
+        "price": 50,
+        "options": [
+          {
+            "machine": "Máquina de Maionese",
+            "product": "Maionese",
+            "minutes": 180,
+            "price": 190
+          }
+        ]
+      },
+      {
+        "key": "(O)24",
+        "quality": 0,
+        "name": "Chirívia",
+        "price": 35,
+        "options": [
+          {
+            "machine": "Barril",
+            "product": "Suco de Chirívia",
+            "minutes": 6000,
+            "price": 78
+          },
+          {
+            "machine": "Jarra de Conserva",
+            "product": "Picles de Chirívia",
+            "minutes": 4000,
+            "price": 120
+          }
+        ]
+      },
+      {
+        "key": "(O)254",
+        "quality": 0,
+        "name": "Melão",
+        "price": 250,
+        "options": [
+          {
+            "machine": "Barril",
+            "product": "Vinho de Melão",
+            "minutes": 10000,
+            "price": 750
+          },
+          {
+            "machine": "Jarra de Conserva",
+            "product": "Geléia de Melão",
+            "minutes": 4000,
+            "price": 550
+          }
+        ]
+      },
+      {
+        "key": "(O)258",
+        "quality": 0,
+        "name": "Mirtilo",
+        "price": 50,
+        "options": [
+          {
+            "machine": "Barril",
+            "product": "Vinho de Mirtilo",
+            "minutes": 10000,
+            "price": 150
+          },
+          {
+            "machine": "Jarra de Conserva",
+            "product": "Geléia de Mirtilo",
+            "minutes": 4000,
+            "price": 150
+          }
+        ]
+      }
+    ],
+    "stockNames": {
+      "(O)388": "Madeira",
+      "(O)390": "Pedra",
+      "(O)60": "Esmeralda",
+      "(O)535": "Geodo",
+      "(O)16": "Raiz-forte",
+      "(O)254": "Melão",
+      "(O)184": "Leite",
+      "(O)186": "Leite Grande",
+      "(O)174": "Ovo Grande",
+      "(O)180": "Ovo",
+      "(O)24": "Chirívia",
+      "(O)258": "Mirtilo"
+    },
+    "plots": [
+      {
+        "plot": {
+          "seed": "(O)472",
+          "key": "(O)24",
+          "name": "Chirívia",
+          "place": "Fazenda DiarioTeste",
+          "sheltered": false,
+          "left": 4,
+          "regrow": -1,
+          "dry": false,
+          "accelerated": false,
+          "seasons": 1
+        },
+        "count": 3
+      }
+    ],
+    "cropPrices": {
+      "(O)24": 35
+    }
+  },
+  "today": 1,
+  "day": 2,
+  "time": 620,
+  "season": "spring",
+  "money": 5040,
+  "ripe": 0,
+  "dry": 0,
+  "machines": 1,
+  "people": [],
+  "birthday": null,
+  "rain": false,
+  "quests": [],
+  "state": {
+    "mode": 1,
+    "holds": [
+      {
+        "key": "gold",
+        "qty": 1000,
+        "quality": 0,
+        "reason": "Silo"
+      }
+    ],
+    "tasks": []
+  }
+}

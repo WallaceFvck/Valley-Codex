@@ -68,6 +68,6 @@ body .y4VEUd:has(textarea.ITIRGe){bottom:10px!important}
  body :is(.Rty6Hf,.t0ITR){grid-column:1/-1!important;width:calc(100% - 36px)!important;margin-inline:18px!important;max-width:none!important}
 }
 
-/* Hide the Google Updates control, keeping article text and wiki links. */
+/* Hide the Updates control, keeping article text and wiki links. */
 html body [data-codex-updates],
 html body :is(button,[role=button],[role=tab],summary,a,[jsaction]):is([aria-label="Atualizações" i],[aria-label="Updates" i]):not(.codex-sources *){display:none!important}

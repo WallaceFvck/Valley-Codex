@@ -1,0 +1,224 @@
+{
+  "plots": [
+    {
+      "plot": {
+        "seed": "(O)472",
+        "key": "(O)24",
+        "name": "Chirívia",
+        "place": "Fazenda",
+        "sheltered": false,
+        "left": 3,
+        "regrow": -1,
+        "dry": true,
+        "accelerated": false,
+        "seasons": 1
+      },
+      "count": 2
+    },
+    {
+      "plot": {
+        "seed": "(O)472",
+        "key": "(O)24",
+        "name": "Chirívia",
+        "place": "Fazenda",
+        "sheltered": false,
+        "left": 2,
+        "regrow": -1,
+        "dry": false,
+        "accelerated": false,
+        "seasons": 1
+      },
+      "count": 2
+    },
+    {
+      "plot": {
+        "seed": "(O)745",
+        "key": "(O)400",
+        "name": "Morango",
+        "place": "Fazenda",
+        "sheltered": false,
+        "left": 4,
+        "regrow": 4,
+        "dry": true,
+        "accelerated": false,
+        "seasons": 1
+      },
+      "count": 2
+    },
+    {
+      "plot": {
+        "seed": "(O)745",
+        "key": "(O)400",
+        "name": "Morango",
+        "place": "Estufa",
+        "sheltered": true,
+        "left": 3,
+        "regrow": 4,
+        "dry": false,
+        "accelerated": false,
+        "seasons": 1
+      },
+      "count": 2
+    },
+    {
+      "plot": {
+        "seed": "(O)474",
+        "key": "(O)190",
+        "name": "Couve-flor",
+        "place": "Fazenda",
+        "sheltered": false,
+        "left": 0,
+        "regrow": -1,
+        "dry": false,
+        "accelerated": false,
+        "seasons": 1
+      },
+      "count": 2
+    }
+  ],
+  "planting": [
+    {
+      "key": "(O)24",
+      "seed": "(O)472",
+      "name": "Chirívia",
+      "seedName": "Sementes de Chirívia",
+      "phases": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "regrow": -1,
+      "paddy": false,
+      "days": 4,
+      "seasons": [
+        0
+      ]
+    },
+    {
+      "key": "(O)190",
+      "seed": "(O)474",
+      "name": "Couve-flor",
+      "seedName": "Sementes de Couve-flor",
+      "phases": [
+        1,
+        2,
+        4,
+        4,
+        1
+      ],
+      "regrow": -1,
+      "paddy": false,
+      "days": 12,
+      "seasons": [
+        0
+      ]
+    },
+    {
+      "key": "(O)271",
+      "seed": "(O)273",
+      "name": "Arroz não Moído",
+      "seedName": "Brotos de Arroz",
+      "phases": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "regrow": -1,
+      "paddy": true,
+      "days": 8,
+      "seasons": [
+        0
+      ]
+    },
+    {
+      "key": "(O)400",
+      "seed": "(O)745",
+      "name": "Morango",
+      "seedName": "Sementes de Morango",
+      "phases": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "regrow": 4,
+      "paddy": false,
+      "days": 8,
+      "seasons": [
+        0
+      ]
+    },
+    {
+      "key": "(O)254",
+      "seed": "(O)479",
+      "name": "Melão",
+      "seedName": "Sementes de Melão",
+      "phases": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "regrow": -1,
+      "paddy": false,
+      "days": 12,
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "(O)270",
+      "seed": "(O)487",
+      "name": "Milho",
+      "seedName": "Sementes de Milho",
+      "phases": [
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "regrow": 4,
+      "paddy": false,
+      "days": 14,
+      "seasons": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "(O)454",
+      "seed": "(O)499",
+      "name": "Fruta Antiga",
+      "seedName": "Sementes Antigas",
+      "phases": [
+        2,
+        7,
+        7,
+        7,
+        5
+      ],
+      "regrow": 7,
+      "paddy": false,
+      "days": 28,
+      "seasons": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "stock": {
+    "(O)745": [
+      [
+        3,
+        0,
+        1
+      ]
+    ]
+  }
+}

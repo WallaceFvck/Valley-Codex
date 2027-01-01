@@ -1,8 +1,8 @@
 {
   "Name": "Valley Codex",
   "Author": "WallaceFvck",
-  "Version": "1.0.2",
-  "Description": "Browse the wiki in your game language with F6. Ask the Owl with F8 or look up a target with Shift + F8.",
+  "Version": "3.0.0-beta.7",
+  "Description": "Offline farm assistant with daily reports, inventory search, recipes, social calendar, production planning, map and optional online guides.",
   "UniqueID": "WallaceFvck.ValleyCodex",
   "EntryDll": "ValleyCodex.dll",
   "MinimumApiVersion": "4.1.0",

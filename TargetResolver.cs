@@ -10,7 +10,7 @@ using StardewValley.Monsters;
 using StardewValley.TokenizableStrings;
 using System.Reflection;
 
-sealed record Lookup(string Name, string Question);
+sealed record Lookup(string Name, string Question,string ItemKey=null);
 
 static class TargetResolver
 {
@@ -43,9 +43,8 @@ static class TargetResolver
         string display=Language.Code=="en" && mod==null && !string.IsNullOrWhiteSpace(item.Name)
             && Language.IsFallback ? item.Name : item.DisplayName;
         if(item is Tool)category="tool";
-        if(mod!=null)
-            return Describe(display,category+" from mod "+mod);
-        return Describe(display,category);
+        var result=Describe(display,mod!=null?category+" from mod "+mod:category);
+        return result!=null && item.QualifiedItemId.StartsWith("(O)") ? result with { ItemKey=item.QualifiedItemId } : result;
     }
     static Lookup Describe(string name, string kind="item")
     {
